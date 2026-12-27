@@ -1,0 +1,287 @@
+{
+  "levelId": "passives",
+  "seed": 555001,
+  "simulations": 500,
+  "scenarios": [
+    {
+      "scenarioId": "combo-dummy",
+      "kind": "dummy",
+      "rRange": [
+        0.9,
+        1.1
+      ],
+      "a": {
+        "id": "duelist",
+        "stats": {
+          "hp": 95,
+          "attack": 21,
+          "defense": 6,
+          "speed": 13,
+          "armorPenetration": 0
+        },
+        "passiveAbility": "combo"
+      },
+      "b": {
+        "id": "dummy",
+        "stats": {
+          "hp": 120,
+          "attack": 0,
+          "defense": 8,
+          "speed": 0,
+          "armorPenetration": 0
+        },
+        "passiveAbility": "none"
+      },
+      "result": {
+        "totalSimulations": 500,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 0.0,
+        "lossRate": 0.0,
+        "drawRate": 0.0,
+        "averageRounds": 6.338,
+        "averageTtk": 6.338,
+        "averageDamage": 20.069738087724833,
+        "standardDeviation": 0.4735022796329858,
+        "confidenceIntervalLower": 0.0,
+        "confidenceIntervalUpper": 0.007624618530903363,
+        "seed": 555001,
+        "averageDamageDealtByUnitId": {
+          "duelist": 20.069738087724833,
+          "dummy": 0.0
+        },
+        "averageDamageReceivedByUnitId": {
+          "duelist": 0.0,
+          "dummy": 20.069738087724833
+        },
+        "ttkMin": 6,
+        "ttkMax": 7,
+        "ttkMean": 6.338,
+        "ttkStdDev": 0.4735022796329858,
+        "ttkHistogram": [
+          {
+            "attacks": 6,
+            "count": 331
+          },
+          {
+            "attacks": 7,
+            "count": 169
+          }
+        ]
+      },
+      "averageHitsToDefeat": 6.338
+    },
+    {
+      "scenarioId": "fortify-turret",
+      "kind": "turret",
+      "rRange": [
+        0.9,
+        1.1
+      ],
+      "a": {
+        "id": "turret",
+        "stats": {
+          "hp": 1,
+          "attack": 18,
+          "defense": 0,
+          "speed": 0,
+          "armorPenetration": 0
+        },
+        "passiveAbility": "none"
+      },
+      "b": {
+        "id": "guardian",
+        "stats": {
+          "hp": 130,
+          "attack": 16,
+          "defense": 8,
+          "speed": 8,
+          "armorPenetration": 0
+        },
+        "passiveAbility": "fortify"
+      },
+      "result": {
+        "totalSimulations": 500,
+        "wins": 0,
+        "losses": 0,
+        "draws": 0,
+        "winRate": 0.0,
+        "lossRate": 0.0,
+        "drawRate": 0.0,
+        "averageRounds": 8.904,
+        "averageTtk": 8.904,
+        "averageDamage": 15.785938903863432,
+        "standardDeviation": 0.29488627609921647,
+        "confidenceIntervalLower": 0.0,
+        "confidenceIntervalUpper": 0.007624618530903363,
+        "seed": 555001,
+        "averageDamageDealtByUnitId": {
+          "turret": 15.785938903863432,
+          "guardian": 0.0
+        },
+        "averageDamageReceivedByUnitId": {
+          "turret": 0.0,
+          "guardian": 15.785938903863432
+        },
+        "ttkMin": 8,
+        "ttkMax": 9,
+        "ttkMean": 8.904,
+        "ttkStdDev": 0.29488627609921647,
+        "ttkHistogram": [
+          {
+            "attacks": 8,
+            "count": 48
+          },
+          {
+            "attacks": 9,
+            "count": 452
+          }
+        ]
+      },
+      "averageHitsToDefeat": 8.904
+    },
+    {
+      "scenarioId": "duelist-vs-guardian",
+      "kind": "duel",
+      "rRange": [
+        0.9,
+        1.1
+      ],
+      "a": {
+        "id": "duelist",
+        "stats": {
+          "hp": 95,
+          "attack": 22,
+          "defense": 6,
+          "speed": 13,
+          "armorPenetration": 0
+        },
+        "passiveAbility": "combo"
+      },
+      "b": {
+        "id": "guardian",
+        "stats": {
+          "hp": 130,
+          "attack": 16,
+          "defense": 8,
+          "speed": 8,
+          "armorPenetration": 0
+        },
+        "passiveAbility": "fortify"
+      },
+      "result": {
+        "totalSimulations": 500,
+        "wins": 499,
+        "losses": 1,
+        "draws": 0,
+        "winRate": 0.998,
+        "lossRate": 0.002,
+        "drawRate": 0.0,
+        "averageRounds": 6.996,
+        "averageTtk": 6.996,
+        "averageDamage": 20.189536878216124,
+        "standardDeviation": 0.06318214912406737,
+        "confidenceIntervalLower": 0.9887590072528046,
+        "confidenceIntervalUpper": 0.9996468726904154,
+        "seed": 555001,
+        "averageDamageDealtByUnitId": {
+          "duelist": 20.189536878216124,
+          "guardian": 14.58219406468823
+        },
+        "averageDamageReceivedByUnitId": {
+          "duelist": 14.58219406468823,
+          "guardian": 20.189536878216124
+        },
+        "ttkMin": 6,
+        "ttkMax": 7,
+        "ttkMean": 6.996,
+        "ttkStdDev": 0.06318214912406737,
+        "ttkHistogram": [
+          {
+            "attacks": 6,
+            "count": 2
+          },
+          {
+            "attacks": 7,
+            "count": 498
+          }
+        ]
+      },
+      "averageHitsToDefeat": 6.996
+    },
+    {
+      "scenarioId": "wide-r-duel",
+      "kind": "duel",
+      "rRange": [
+        0.75,
+        1.25
+      ],
+      "a": {
+        "id": "player",
+        "stats": {
+          "hp": 100,
+          "attack": 16,
+          "defense": 8,
+          "speed": 10,
+          "armorPenetration": 0
+        },
+        "passiveAbility": "none"
+      },
+      "b": {
+        "id": "enemy",
+        "stats": {
+          "hp": 100,
+          "attack": 17,
+          "defense": 8,
+          "speed": 8,
+          "armorPenetration": 0
+        },
+        "passiveAbility": "none"
+      },
+      "result": {
+        "totalSimulations": 500,
+        "wins": 267,
+        "losses": 233,
+        "draws": 0,
+        "winRate": 0.534,
+        "lossRate": 0.466,
+        "drawRate": 0.0,
+        "averageRounds": 6.96,
+        "averageTtk": 6.96,
+        "averageDamage": 14.290804597701149,
+        "standardDeviation": 0.36147105367552174,
+        "confidenceIntervalLower": 0.4901815185143591,
+        "confidenceIntervalUpper": 0.5773000074255396,
+        "seed": 555001,
+        "averageDamageDealtByUnitId": {
+          "player": 14.290804597701149,
+          "enemy": 15.26019296607532
+        },
+        "averageDamageReceivedByUnitId": {
+          "player": 15.26019296607532,
+          "enemy": 14.290804597701149
+        },
+        "ttkMin": 6,
+        "ttkMax": 8,
+        "ttkMean": 6.96,
+        "ttkStdDev": 0.36147105367552174,
+        "ttkHistogram": [
+          {
+            "attacks": 6,
+            "count": 43
+          },
+          {
+            "attacks": 7,
+            "count": 434
+          },
+          {
+            "attacks": 8,
+            "count": 23
+          }
+        ]
+      },
+      "averageHitsToDefeat": 6.96
+    }
+  ]
+}

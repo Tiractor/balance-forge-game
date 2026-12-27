@@ -1,0 +1,303 @@
+{
+  "levelId": "level-05",
+  "title": "Class Identity",
+  "chapterId": 2,
+  "customer": "Отдел персонажей",
+  "description": "Студия разрабатывает систему из трёх игровых классов. Каждый класс должен выполнять собственную функцию, а эффективность не должна зависеть от единственной характеристики. Три подзадания объединены в один рабочий заказ: сформируйте общий Patch Plan для Guardian, Duelist и Arcanist, используя не более четырёх изменённых характеристик. Итоговая оценка уровня — минимальная из трёх оценок.",
+  "problem": "Нужно настроить три класса так, чтобы каждый раскрывал свою роль на собственном стенде, не превысив лимит изменённых характеристик.",
+  "projectContext": "Отдел персонажей готовит обновление классовой системы. Продюсер ограничил патч четырьмя слотами изменений (Patch Slots = 4) на весь заказ: одновременно можно изменить не более четырёх характеристик среди всех трёх классов.",
+  "tutorialText": "Guardian держит урон неуязвимой турели (Fortify снижает один удар на 25%), Duelist быстро уничтожает манекен (каждая 3-я атака — Combo ×1.2), Arcanist пробивает броню (PEN). Patch Slots = 4 на весь заказ: измените не более четырёх характеристик среди трёх классов. Для трёх звёзд подзадачи нужны минимальные стоимости: Guardian C = 4, Duelist C = 4, Arcanist C = 9. Итог уровня — минимальная оценка из трёх подзадач.",
+  "estimatedMinutes": "6–8",
+  "requiresFullVersion": true,
+  "seed": 105001,
+  "simulation": {
+    "previewCount": 200,
+    "evaluationCount": 1000,
+    "rRange": [0.9, 1.1],
+    "evaluationSeed": 105002
+  },
+  "aggregation": "min",
+  "patchSlots": {
+    "limit": 4,
+    "scope": "level",
+    "label": "Patch Slots = 4: не более четырёх изменённых характеристик на весь заказ"
+  },
+  "diagnostics": [
+    {
+      "id": "class-balance",
+      "kind": "class-balance",
+      "title": "Class Balance Report",
+      "description": "Исходные показатели трёх подзаданий: Guardian (HitsToDefeat), Duelist (TTK), Arcanist (TTK и PEN).",
+      "text": "Отчёт рассчитан на исходных характеристиках классов. Сравните фактические значения с целевыми диапазонами каждой подзадачи и оцените, какие характеристики требуют вмешательства.",
+      "taskId": "guardian"
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "guardian",
+      "title": "Guardian: живучесть под огнём турели",
+      "description": "Подберите HP Guardian, чтобы среднее число пережитых атак турели (HitsToDefeat) попало в диапазон 8.7–9.2.",
+      "units": [
+        {
+          "id": "guardian",
+          "name": "Guardian",
+          "unitType": "class",
+          "stats": {
+            "hp": 110,
+            "attack": 16,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "fortify"
+        },
+        {
+          "id": "turret",
+          "name": "Damage Turret",
+          "unitType": "turret",
+          "stats": {
+            "hp": 1,
+            "attack": 18,
+            "defense": 0,
+            "speed": 0,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        }
+      ],
+      "editableParameters": [
+        {
+          "unitId": "guardian",
+          "stat": "hp",
+          "min": 100,
+          "max": 160,
+          "step": 5
+        }
+      ],
+      "scenario": {
+        "kind": "turret",
+        "target": "guardian",
+        "turret": "turret"
+      },
+      "constraints": [
+        {
+          "type": "patchSlotsAtMost",
+          "value": 4,
+          "label": "Patch Slots ≤ 4 на весь заказ (превышение блокирует отправку)",
+          "diagnosticHint": "Общий Patch Plan использует слишком много характеристик: верните лишние параметры к исходным значениям в любой из секций."
+        }
+      ],
+      "starConditions": {
+        "one": [
+          {
+            "type": "atLeast",
+            "metric": "averageHitsToDefeat",
+            "value": 8,
+            "label": "В среднем не менее 8 пережитых атак"
+          }
+        ],
+        "two": [
+          {
+            "type": "range",
+            "metric": "averageHitsToDefeat",
+            "min": 8.7,
+            "max": 9.2,
+            "label": "Среднее число пережитых атак 8.7–9.2"
+          }
+        ],
+        "three": [
+          {
+            "type": "costWithinReference",
+            "key": "minCost",
+            "label": "Минимальная стоимость изменения HP"
+          }
+        ]
+      },
+      "references": {
+        "minCost": 4
+      }
+    },
+    {
+      "taskId": "duelist",
+      "title": "Duelist: скорость уничтожения цели",
+      "description": "Подберите ATK Duelist, чтобы среднее время уничтожения манекена (TTK) попало в диапазон 5.8–6.2 атак. Каждая третья атака получает множитель Combo ×1.2.",
+      "units": [
+        {
+          "id": "duelist",
+          "name": "Duelist",
+          "unitType": "class",
+          "stats": {
+            "hp": 95,
+            "attack": 18,
+            "defense": 6,
+            "speed": 13,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "combo"
+        },
+        {
+          "id": "dummy",
+          "name": "Training Dummy",
+          "unitType": "dummy",
+          "stats": {
+            "hp": 120,
+            "attack": 0,
+            "defense": 8,
+            "speed": 0,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        }
+      ],
+      "editableParameters": [
+        {
+          "unitId": "duelist",
+          "stat": "attack",
+          "min": 18,
+          "max": 26,
+          "step": 1
+        }
+      ],
+      "scenario": {
+        "kind": "dummy",
+        "attacker": "duelist",
+        "dummy": "dummy"
+      },
+      "constraints": [
+        {
+          "type": "patchSlotsAtMost",
+          "value": 4,
+          "label": "Patch Slots ≤ 4 на весь заказ (превышение блокирует отправку)",
+          "diagnosticHint": "Общий Patch Plan использует слишком много характеристик: верните лишние параметры к исходным значениям в любой из секций."
+        }
+      ],
+      "starConditions": {
+        "one": [
+          {
+            "type": "atMost",
+            "metric": "averageTtk",
+            "value": 7,
+            "label": "TTK не превышает 7 атак"
+          }
+        ],
+        "two": [
+          {
+            "type": "range",
+            "metric": "averageTtk",
+            "min": 5.8,
+            "max": 6.2,
+            "label": "Средний TTK 5.8–6.2 атак"
+          }
+        ],
+        "three": [
+          {
+            "type": "costWithinReference",
+            "key": "minCost",
+            "label": "Минимальная стоимость изменения ATK"
+          }
+        ]
+      },
+      "references": {
+        "minCost": 4
+      }
+    },
+    {
+      "taskId": "arcanist",
+      "title": "Arcanist: пробитие брони",
+      "description": "Подберите ATK и PEN Arcanist, чтобы средний TTK по бронированному манекену был в диапазоне 7–8 атак, а PEN был не ниже 0.25 (ролевое ограничение).",
+      "units": [
+        {
+          "id": "arcanist",
+          "name": "Arcanist",
+          "unitType": "class",
+          "stats": {
+            "hp": 105,
+            "attack": 18,
+            "defense": 8,
+            "speed": 10,
+            "armorPenetration": 0.1
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "dummy",
+          "name": "Бронированный манекен",
+          "unitType": "dummy",
+          "stats": {
+            "hp": 140,
+            "attack": 0,
+            "defense": 30,
+            "speed": 0,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        }
+      ],
+      "editableParameters": [
+        {
+          "unitId": "arcanist",
+          "stat": "attack",
+          "min": 18,
+          "max": 24,
+          "step": 1
+        },
+        {
+          "unitId": "arcanist",
+          "stat": "armorPenetration",
+          "min": 0.1,
+          "max": 0.5,
+          "step": 0.05
+        }
+      ],
+      "scenario": {
+        "kind": "dummy",
+        "attacker": "arcanist",
+        "dummy": "dummy"
+      },
+      "constraints": [
+        {
+          "type": "patchSlotsAtMost",
+          "value": 4,
+          "label": "Patch Slots ≤ 4 на весь заказ (превышение блокирует отправку)",
+          "diagnosticHint": "Общий Patch Plan использует слишком много характеристик: верните лишние параметры к исходным значениям в любой из секций."
+        }
+      ],
+      "starConditions": {
+        "one": [
+          {
+            "type": "atMost",
+            "metric": "averageTtk",
+            "value": 9,
+            "label": "TTK не превышает 9 атак"
+          }
+        ],
+        "two": [
+          {
+            "type": "range",
+            "metric": "averageTtk",
+            "min": 7,
+            "max": 8,
+            "label": "Средний TTK 7–8 атак"
+          },
+          {
+            "type": "unitStatAtLeast",
+            "unit": "arcanist",
+            "stat": "armorPenetration",
+            "value": 0.25,
+            "label": "PEN Arcanist не ниже 0.25"
+          }
+        ],
+        "three": [
+          {
+            "type": "costWithinReference",
+            "key": "minCost",
+            "label": "Минимальная нормированная стоимость изменения ATK и PEN"
+          }
+        ]
+      },
+      "references": {
+        "minCost": 9
+      }
+    }
+  ]
+}

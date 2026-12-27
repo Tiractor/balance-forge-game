@@ -1,0 +1,305 @@
+{
+  "levelId": "level-06",
+  "title": "Matchup Matrix",
+  "chapterId": 2,
+  "customer": "Отдел PvP-баланса",
+  "description": "Каждый класс неплохо показывает себя в отдельных испытаниях, но в прямом противостоянии результаты сильно расходятся. Проведите три PvP-противостояния (Guardian–Duelist, Guardian–Arcanist, Duelist–Arcanist) и добейтесь сопоставимой эффективности классов при сохранении ролевых особенностей.",
+  "problem": "Классы неравноценны в прямых дуэлях друг с другом.",
+  "projectContext": "Отдел PvP-баланса провёл предварительную серию испытаний: каждый класс по-разному выступает против двух других. Исходная матрица противостояний сохранена как контрольная точка для сравнения «до/после».",
+  "tutorialText": "Средний Win Rate класса считается по двум соперникам. Spread — разница между лучшим и худшим средним. Роли сохраняются: Guardian — HP и DEF выше Duelist, Duelist — ATK выше Guardian, Arcanist — PEN не ниже 0.25. Стоимость изменений в этом уровне не учитывается. Работайте по этапам: диагностика → планирование (гипотеза) → проверка.",
+  "estimatedMinutes": "7–9",
+  "requiresFullVersion": true,
+  "seed": 106001,
+  "simulation": {
+    "previewCount": 200,
+    "evaluationCount": 1000,
+    "rRange": [0.9, 1.1],
+    "evaluationSeed": 106002
+  },
+  "aggregation": "single",
+  "diagnostics": [
+    {
+      "id": "initial-matchup-matrix",
+      "kind": "matchup-report",
+      "title": "Matchup Report (исходная матрица)",
+      "description": "Начальная матрица противостояний 3×3: Win Rate, Draw Rate и победитель для каждой пары классов на исходных характеристиках.",
+      "text": "Матрица рассчитана на исходной конфигурации и фиксированном baseline seed. Она не меняется при ваших правках и служит базой для сравнения «до/после».",
+      "taskId": "main"
+    },
+    {
+      "id": "tester-comment-l6",
+      "kind": "tester-comment",
+      "title": "Tester Comment",
+      "description": "Комментарий тестировщика.",
+      "text": "«В индивидуальных испытаниях классы выглядят неплохо, но в прямых дуэлях один класс заметно доминирует. Обратите внимание на пары с наибольшим отклонением Win Rate от 50%».",
+      "taskId": "main"
+    }
+  ],
+  "diagnosticQuestion": {
+    "id": "l6-hypothesis",
+    "prompt": "Какое противостояние классов выглядит наиболее проблемным по исходной матрице?",
+    "options": [
+      { "id": "guardian-duelist", "label": "Guardian против Duelist" },
+      { "id": "guardian-arcanist", "label": "Guardian против Arcanist" },
+      { "id": "duelist-arcanist", "label": "Duelist против Arcanist" }
+    ]
+  },
+  "phases": {
+    "stages": [
+      {
+        "id": "diagnosis",
+        "title": "Этап A. Диагностика",
+        "description": "Изучите начальную матрицу противостояний и определите наиболее проблемные сочетания классов.",
+        "requirement": "none"
+      },
+      {
+        "id": "planning",
+        "title": "Этап B. Планирование",
+        "description": "Сформулируйте гипотезу о наиболее проблемном противостоянии и спланируйте изменения характеристик.",
+        "requirement": "diagnostics-viewed"
+      },
+      {
+        "id": "check",
+        "title": "Этап C. Проверка",
+        "description": "Проведите новую серию испытаний по всем трём парам и сравните результат с исходной матрицей.",
+        "requirement": "hypothesis-selected"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "taskId": "main",
+      "title": "Балансировка PvP-матрицы классов",
+      "units": [
+        {
+          "id": "guardian",
+          "name": "Guardian",
+          "unitType": "class",
+          "stats": {
+            "hp": 130,
+            "attack": 16,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "fortify"
+        },
+        {
+          "id": "duelist",
+          "name": "Duelist",
+          "unitType": "class",
+          "stats": {
+            "hp": 95,
+            "attack": 22,
+            "defense": 6,
+            "speed": 13,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "combo"
+        },
+        {
+          "id": "arcanist",
+          "name": "Arcanist",
+          "unitType": "class",
+          "stats": {
+            "hp": 105,
+            "attack": 24,
+            "defense": 8,
+            "speed": 10,
+            "armorPenetration": 0.3
+          },
+          "passiveAbility": "none"
+        }
+      ],
+      "editableParameters": [
+        {
+          "unitId": "guardian",
+          "stat": "hp",
+          "min": 120,
+          "max": 150,
+          "step": 5
+        },
+        {
+          "unitId": "guardian",
+          "stat": "attack",
+          "min": 14,
+          "max": 18,
+          "step": 1
+        },
+        {
+          "unitId": "guardian",
+          "stat": "defense",
+          "min": 8,
+          "max": 14,
+          "step": 1
+        },
+        {
+          "unitId": "duelist",
+          "stat": "hp",
+          "min": 90,
+          "max": 110,
+          "step": 5
+        },
+        {
+          "unitId": "duelist",
+          "stat": "attack",
+          "min": 20,
+          "max": 25,
+          "step": 1
+        },
+        {
+          "unitId": "duelist",
+          "stat": "defense",
+          "min": 5,
+          "max": 9,
+          "step": 1
+        },
+        {
+          "unitId": "arcanist",
+          "stat": "hp",
+          "min": 100,
+          "max": 120,
+          "step": 5
+        },
+        {
+          "unitId": "arcanist",
+          "stat": "attack",
+          "min": 20,
+          "max": 25,
+          "step": 1
+        },
+        {
+          "unitId": "arcanist",
+          "stat": "defense",
+          "min": 7,
+          "max": 11,
+          "step": 1
+        },
+        {
+          "unitId": "arcanist",
+          "stat": "armorPenetration",
+          "min": 0.2,
+          "max": 0.4,
+          "step": 0.05
+        }
+      ],
+      "scenario": {
+        "kind": "pvp-matrix",
+        "pairings": [["guardian", "duelist"], ["guardian", "arcanist"], ["duelist", "arcanist"]]
+      },
+      "starConditions": {
+        "one": [
+          {
+            "type": "allInRange",
+            "metrics": ["classWr.guardian", "classWr.duelist", "classWr.arcanist"],
+            "min": 0.35,
+            "max": 0.65,
+            "label": "Средний Win Rate каждого класса 35–65%",
+            "diagnosticHint": "Средний Win Rate класса вне диапазона: найдите класс с наибольшим отклонением и проверьте его характеристики в парах."
+          },
+          {
+            "type": "allInRange",
+            "metrics": [
+              "pairWr.guardian.duelist",
+              "pairWr.duelist.guardian",
+              "pairWr.guardian.arcanist",
+              "pairWr.arcanist.guardian",
+              "pairWr.duelist.arcanist",
+              "pairWr.arcanist.duelist"
+            ],
+            "min": 0.2,
+            "max": 0.8,
+            "label": "Каждое противостояние в диапазоне 20–80%",
+            "diagnosticHint": "Одно из противостояний выходит за границы 20–80%: проверьте характеристики доминирующего класса."
+          },
+          {
+            "type": "atMost",
+            "metric": "maxDr",
+            "value": 0.05,
+            "label": "Draw Rate каждого противостояния не более 5%"
+          }
+        ],
+        "two": [
+          {
+            "type": "allInRange",
+            "metrics": ["classWr.guardian", "classWr.duelist", "classWr.arcanist"],
+            "min": 0.4,
+            "max": 0.6,
+            "label": "Средний Win Rate каждого класса 40–60%"
+          },
+          {
+            "type": "atMost",
+            "metric": "spread",
+            "value": 0.15,
+            "label": "Spread не более 15 п.п."
+          },
+          {
+            "type": "atMost",
+            "metric": "maxDr",
+            "value": 0.05,
+            "label": "Draw Rate не более 5%"
+          },
+          {
+            "type": "unitStatGreater",
+            "unitA": "guardian",
+            "stat": "hp",
+            "unitB": "duelist",
+            "label": "HP Guardian выше HP Duelist"
+          },
+          {
+            "type": "unitStatGreater",
+            "unitA": "guardian",
+            "stat": "defense",
+            "unitB": "duelist",
+            "label": "DEF Guardian выше DEF Duelist"
+          },
+          {
+            "type": "unitStatGreater",
+            "unitA": "duelist",
+            "stat": "attack",
+            "unitB": "guardian",
+            "label": "ATK Duelist выше ATK Guardian"
+          },
+          {
+            "type": "unitStatAtLeast",
+            "unit": "arcanist",
+            "stat": "armorPenetration",
+            "value": 0.25,
+            "label": "PEN Arcanist не ниже 0.25"
+          }
+        ],
+        "three": [
+          {
+            "type": "allInRange",
+            "metrics": ["classWr.guardian", "classWr.duelist", "classWr.arcanist"],
+            "min": 0.45,
+            "max": 0.55,
+            "label": "Средний Win Rate каждого класса 45–55%",
+            "diagnosticHint": "Для трёх звёзд нужен точный баланс: проверьте пары с наибольшим отклонением от 50%."
+          },
+          {
+            "type": "atMost",
+            "metric": "spread",
+            "value": 0.1,
+            "label": "Spread не более 10 п.п."
+          },
+          {
+            "type": "allInRange",
+            "metrics": [
+              "pairWr.guardian.duelist",
+              "pairWr.duelist.guardian",
+              "pairWr.guardian.arcanist",
+              "pairWr.arcanist.guardian",
+              "pairWr.duelist.arcanist",
+              "pairWr.arcanist.duelist"
+            ],
+            "min": 0.4,
+            "max": 0.6,
+            "label": "Все отдельные противостояния в диапазоне 40–60%"
+          }
+        ]
+      },
+      "references": {}
+    }
+  ]
+}

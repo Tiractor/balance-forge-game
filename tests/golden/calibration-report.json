@@ -1,0 +1,856 @@
+{
+  "levels": {
+    "level-01": {
+      "tasks": {
+        "main": {
+          "configs": 9,
+          "one": 1,
+          "two": 1,
+          "minCost": 2,
+          "bestConfig": {
+            "player": {
+              "hp": 100,
+              "attack": 16,
+              "defense": 8,
+              "speed": 10,
+              "armorPenetration": 0
+            },
+            "enemy": {
+              "hp": 100,
+              "attack": 17,
+              "defense": 8,
+              "speed": 8,
+              "armorPenetration": 0
+            }
+          },
+          "bestStars": 3,
+          "bestMetrics": {
+            "cost": 2.0,
+            "wr": 0.591,
+            "lr": 0.409,
+            "dr": 0.0,
+            "averageRounds": 7.0,
+            "averageTtk": 7.0,
+            "averageDamage": 14.310857,
+            "standardDeviation": 0.0,
+            "ciWidth": 0.060833,
+            "averageHitsToDefeat": 7.0,
+            "totalSimulations": 1000.0,
+            "maxDr": 0.0,
+            "patchSlots": 1.0,
+            "gaCompleted": 1.0,
+            "manualValidated": 1.0,
+            "gaValidated": 1.0,
+            "solutionSelected": 1.0
+          },
+          "initialStars": 0,
+          "initialOne": false
+        }
+      },
+      "stars": 3,
+      "initialStars": 0
+    },
+    "level-02": {
+      "tasks": {
+        "main": {
+          "configs": 17,
+          "one": 4,
+          "two": 3,
+          "minCost": 10,
+          "bestConfig": {
+            "player": {
+              "hp": 100,
+              "attack": 16,
+              "defense": 8,
+              "speed": 10,
+              "armorPenetration": 0
+            },
+            "dummy": {
+              "hp": 100,
+              "attack": 0,
+              "defense": 8,
+              "speed": 0,
+              "armorPenetration": 0
+            }
+          },
+          "bestStars": 3,
+          "bestMetrics": {
+            "cost": 10.0,
+            "wr": 0.0,
+            "lr": 0.0,
+            "dr": 0.0,
+            "averageRounds": 7.382,
+            "averageTtk": 7.382,
+            "averageDamage": 14.333378,
+            "standardDeviation": 0.48612,
+            "ciWidth": 0.003827,
+            "averageHitsToDefeat": 7.382,
+            "totalSimulations": 1000.0,
+            "maxDr": 0.0,
+            "patchSlots": 1.0,
+            "gaCompleted": 1.0,
+            "manualValidated": 1.0,
+            "gaValidated": 1.0,
+            "solutionSelected": 1.0
+          },
+          "initialStars": 0,
+          "initialOne": false
+        }
+      },
+      "stars": 3,
+      "initialStars": 0
+    },
+    "level-03": {
+      "tasks": {
+        "main": {
+          "configs": 11,
+          "one": 3,
+          "two": 2,
+          "minCost": 5,
+          "bestConfig": {
+            "player": {
+              "hp": 100,
+              "attack": 16,
+              "defense": 8,
+              "speed": 10,
+              "armorPenetration": 0
+            },
+            "heavy-dummy": {
+              "hp": 200,
+              "attack": 0,
+              "defense": 25,
+              "speed": 0,
+              "armorPenetration": 0
+            },
+            "medium-dummy": {
+              "hp": 200,
+              "attack": 0,
+              "defense": 10,
+              "speed": 0,
+              "armorPenetration": 0
+            }
+          },
+          "bestStars": 3,
+          "bestMetrics": {
+            "cost": 5.0,
+            "heavy.wr": 0.0,
+            "heavy.lr": 0.0,
+            "heavy.dr": 0.0,
+            "heavy.averageRounds": 16.863,
+            "heavy.averageTtk": 16.863,
+            "heavy.averageDamage": 12.254403,
+            "heavy.standardDeviation": 0.352641,
+            "heavy.ciWidth": 0.003827,
+            "heavy.averageHitsToDefeat": 16.863,
+            "heavy.totalSimulations": 1000.0,
+            "medium.wr": 0.0,
+            "medium.lr": 0.0,
+            "medium.dr": 0.0,
+            "medium.averageRounds": 14.85,
+            "medium.averageTtk": 14.85,
+            "medium.averageDamage": 14.024242,
+            "medium.standardDeviation": 0.35725,
+            "medium.ciWidth": 0.003827,
+            "medium.averageHitsToDefeat": 14.85,
+            "medium.totalSimulations": 1000.0,
+            "maxDr": 0.0,
+            "patchSlots": 1.0,
+            "gaCompleted": 1.0,
+            "manualValidated": 1.0,
+            "gaValidated": 1.0,
+            "solutionSelected": 1.0
+          },
+          "initialStars": 0,
+          "initialOne": false
+        }
+      },
+      "stars": 3,
+      "initialStars": 0
+    },
+    "level-04": {
+      "tasks": {
+        "main": {
+          "configs": 1053,
+          "one": 4,
+          "two": 3,
+          "minCost": 2,
+          "bestConfig": {
+            "player": {
+              "hp": 100,
+              "attack": 16,
+              "defense": 8,
+              "speed": 10,
+              "armorPenetration": 0
+            },
+            "enemy": {
+              "hp": 100,
+              "attack": 17,
+              "defense": 8,
+              "speed": 8,
+              "armorPenetration": 0
+            }
+          },
+          "bestStars": 3,
+          "bestMetrics": {
+            "cost": 2.0,
+            "wr": 0.588,
+            "lr": 0.412,
+            "dr": 0.0,
+            "averageRounds": 7.0,
+            "averageTtk": 7.0,
+            "averageDamage": 14.306571,
+            "standardDeviation": 0.0,
+            "ciWidth": 0.0609,
+            "averageHitsToDefeat": 7.0,
+            "totalSimulations": 1000.0,
+            "maxDr": 0.0,
+            "patchSlots": 1.0,
+            "gaCompleted": 1.0,
+            "manualValidated": 1.0,
+            "gaValidated": 1.0,
+            "solutionSelected": 1.0
+          },
+          "initialStars": 0,
+          "initialOne": false
+        }
+      },
+      "stars": 3,
+      "initialStars": 0
+    },
+    "level-05": {
+      "tasks": {
+        "guardian": {
+          "configs": 13,
+          "one": 9,
+          "two": 3,
+          "minCost": 4,
+          "bestConfig": {
+            "guardian": {
+              "hp": 130,
+              "attack": 16,
+              "defense": 8,
+              "speed": 8,
+              "armorPenetration": 0
+            },
+            "turret": {
+              "hp": 1,
+              "attack": 18,
+              "defense": 0,
+              "speed": 0,
+              "armorPenetration": 0
+            }
+          },
+          "bestStars": 3,
+          "bestMetrics": {
+            "cost": 4.0,
+            "wr": 0.0,
+            "lr": 0.0,
+            "dr": 0.0,
+            "averageRounds": 8.91,
+            "averageTtk": 8.91,
+            "averageDamage": 15.7844,
+            "standardDeviation": 0.286325,
+            "ciWidth": 0.003827,
+            "averageHitsToDefeat": 8.91,
+            "totalSimulations": 1000.0,
+            "maxDr": 0.0,
+            "patchSlots": 1.0,
+            "gaCompleted": 1.0,
+            "manualValidated": 1.0,
+            "gaValidated": 1.0,
+            "solutionSelected": 1.0
+          },
+          "initialStars": 0,
+          "initialOne": false
+        },
+        "duelist": {
+          "configs": 9,
+          "one": 7,
+          "two": 3,
+          "minCost": 4,
+          "bestConfig": {
+            "duelist": {
+              "hp": 95,
+              "attack": 22,
+              "defense": 6,
+              "speed": 13,
+              "armorPenetration": 0
+            },
+            "dummy": {
+              "hp": 120,
+              "attack": 0,
+              "defense": 8,
+              "speed": 0,
+              "armorPenetration": 0
+            }
+          },
+          "bestStars": 3,
+          "bestMetrics": {
+            "cost": 4.0,
+            "wr": 0.0,
+            "lr": 0.0,
+            "dr": 0.0,
+            "averageRounds": 6.027,
+            "averageTtk": 6.027,
+            "averageDamage": 21.041978,
+            "standardDeviation": 0.162164,
+            "ciWidth": 0.003827,
+            "averageHitsToDefeat": 6.027,
+            "totalSimulations": 1000.0,
+            "maxDr": 0.0,
+            "patchSlots": 1.0,
+            "gaCompleted": 1.0,
+            "manualValidated": 1.0,
+            "gaValidated": 1.0,
+            "solutionSelected": 1.0
+          },
+          "initialStars": 0,
+          "initialOne": false
+        },
+        "arcanist": {
+          "configs": 63,
+          "one": 35,
+          "two": 10,
+          "minCost": 9,
+          "bestConfig": {
+            "arcanist": {
+              "hp": 105,
+              "attack": 24,
+              "defense": 8,
+              "speed": 10,
+              "armorPenetration": 0.25
+            },
+            "dummy": {
+              "hp": 140,
+              "attack": 0,
+              "defense": 30,
+              "speed": 0,
+              "armorPenetration": 0
+            }
+          },
+          "bestStars": 3,
+          "bestMetrics": {
+            "cost": 9.0,
+            "wr": 0.0,
+            "lr": 0.0,
+            "dr": 0.0,
+            "averageRounds": 7.976,
+            "averageTtk": 7.976,
+            "averageDamage": 19.077984,
+            "standardDeviation": 0.153126,
+            "ciWidth": 0.003827,
+            "averageHitsToDefeat": 7.976,
+            "totalSimulations": 1000.0,
+            "maxDr": 0.0,
+            "patchSlots": 2.0,
+            "gaCompleted": 1.0,
+            "manualValidated": 1.0,
+            "gaValidated": 1.0,
+            "solutionSelected": 1.0
+          },
+          "initialStars": 0,
+          "initialOne": false
+        }
+      },
+      "stars": 3,
+      "initialStars": 0
+    },
+    "level-06": {
+      "tasks": {},
+      "main": {
+        "iterations": 7062,
+        "feasibleAtScreening": 21,
+        "bestConfig": {
+          "guardian": {
+            "hp": 135,
+            "attack": 17,
+            "defense": 13,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "duelist": {
+            "hp": 100,
+            "attack": 22,
+            "defense": 5,
+            "speed": 13,
+            "armorPenetration": 0
+          },
+          "arcanist": {
+            "hp": 105,
+            "attack": 22,
+            "defense": 7,
+            "speed": 10,
+            "armorPenetration": 0.35
+          }
+        },
+        "bestStars": 3,
+        "bestMetrics": {
+          "cost": 13.0,
+          "pairWr.guardian.duelist": 0.456,
+          "pairWr.duelist.guardian": 0.544,
+          "pairDr.guardian.duelist": 0.0,
+          "pairWr.guardian.arcanist": 0.51,
+          "pairWr.arcanist.guardian": 0.49,
+          "pairDr.guardian.arcanist": 0.0,
+          "pairWr.duelist.arcanist": 0.445,
+          "pairWr.arcanist.duelist": 0.555,
+          "pairDr.duelist.arcanist": 0.0,
+          "classWr.guardian": 0.483,
+          "classWr.duelist": 0.4945,
+          "classWr.arcanist": 0.5225,
+          "spread": 0.0395,
+          "maxDr": 0.0,
+          "patchSlots": 8.0,
+          "gaCompleted": 1.0,
+          "manualValidated": 1.0,
+          "gaValidated": 1.0,
+          "solutionSelected": 1.0
+        },
+        "initialStars": 0
+      },
+      "stars": 3,
+      "initialStars": 0
+    },
+    "level-07": {
+      "tasks": {},
+      "main": {
+        "pilotN": 100,
+        "budget": 1500,
+        "oneAllocation": {
+          "guardian-bruiser": 100,
+          "duelist-scout": 100,
+          "arcanist-striker": 100
+        },
+        "twoAllocation": {
+          "guardian-bruiser": 500,
+          "duelist-scout": 400,
+          "arcanist-striker": 100
+        },
+        "bestAllocation": {
+          "guardian-bruiser": 600,
+          "duelist-scout": 500,
+          "arcanist-striker": 400
+        },
+        "rows": [
+          {
+            "tier": "one",
+            "allocation": {
+              "guardian-bruiser": 100,
+              "duelist-scout": 100,
+              "arcanist-striker": 100
+            },
+            "spentCredits": 300,
+            "stars": 1,
+            "metrics": {
+              "cost": 0.0,
+              "guardian-bruiser.wr": 0.605,
+              "guardian-bruiser.lr": 0.395,
+              "guardian-bruiser.dr": 0.0,
+              "guardian-bruiser.averageRounds": 10.36,
+              "guardian-bruiser.averageTtk": 9.965,
+              "guardian-bruiser.averageDamage": 13.582037129954841,
+              "guardian-bruiser.standardDeviation": 0.5115745719966609,
+              "guardian-bruiser.ciWidth": 0.13427792126718407,
+              "guardian-bruiser.averageHitsToDefeat": 9.965,
+              "guardian-bruiser.totalSimulations": 200.0,
+              "duelist-scout.wr": 0.605,
+              "duelist-scout.lr": 0.395,
+              "duelist-scout.dr": 0.0,
+              "duelist-scout.averageRounds": 5.645,
+              "duelist-scout.averageTtk": 5.645,
+              "duelist-scout.averageDamage": 21.441984056687335,
+              "duelist-scout.standardDeviation": 0.4797141108417629,
+              "duelist-scout.ciWidth": 0.13427792126718407,
+              "duelist-scout.averageHitsToDefeat": 5.645,
+              "duelist-scout.totalSimulations": 200.0,
+              "arcanist-striker.wr": 0.65,
+              "arcanist-striker.lr": 0.35,
+              "arcanist-striker.dr": 0.0,
+              "arcanist-striker.averageRounds": 5.11,
+              "arcanist-striker.averageTtk": 4.76,
+              "arcanist-striker.averageDamage": 22.263655462184875,
+              "arcanist-striker.standardDeviation": 0.31367492695304017,
+              "arcanist-striker.ciWidth": 0.1310794829871884,
+              "arcanist-striker.averageHitsToDefeat": 4.76,
+              "arcanist-striker.totalSimulations": 200.0,
+              "maxDr": 0.0,
+              "patchSlots": 0.0,
+              "gaCompleted": 1.0,
+              "manualValidated": 1.0,
+              "gaValidated": 1.0,
+              "solutionSelected": 1.0
+            }
+          },
+          {
+            "tier": "two",
+            "allocation": {
+              "guardian-bruiser": 500,
+              "duelist-scout": 400,
+              "arcanist-striker": 100
+            },
+            "spentCredits": 1000,
+            "stars": 2,
+            "metrics": {
+              "cost": 0.0,
+              "guardian-bruiser.wr": 0.5983333333333334,
+              "guardian-bruiser.lr": 0.40166666666666667,
+              "guardian-bruiser.dr": 0.0,
+              "guardian-bruiser.averageRounds": 10.358333333333333,
+              "guardian-bruiser.averageTtk": 9.956666666666667,
+              "guardian-bruiser.averageDamage": 13.579511215266153,
+              "guardian-bruiser.standardDeviation": 0.5135205882401085,
+              "guardian-bruiser.ciWidth": 0.07821402263437793,
+              "guardian-bruiser.averageHitsToDefeat": 9.956666666666667,
+              "guardian-bruiser.totalSimulations": 600.0,
+              "duelist-scout.wr": 0.578,
+              "duelist-scout.lr": 0.422,
+              "duelist-scout.dr": 0.0,
+              "duelist-scout.averageRounds": 5.642,
+              "duelist-scout.averageTtk": 5.642,
+              "duelist-scout.averageDamage": 21.359801488833746,
+              "duelist-scout.standardDeviation": 0.4798922724803684,
+              "duelist-scout.ciWidth": 0.08625822037937314,
+              "duelist-scout.averageHitsToDefeat": 5.642,
+              "duelist-scout.totalSimulations": 500.0,
+              "arcanist-striker.wr": 0.65,
+              "arcanist-striker.lr": 0.35,
+              "arcanist-striker.dr": 0.0,
+              "arcanist-striker.averageRounds": 5.11,
+              "arcanist-striker.averageTtk": 4.76,
+              "arcanist-striker.averageDamage": 22.263655462184875,
+              "arcanist-striker.standardDeviation": 0.31367492695304017,
+              "arcanist-striker.ciWidth": 0.1310794829871884,
+              "arcanist-striker.averageHitsToDefeat": 4.76,
+              "arcanist-striker.totalSimulations": 200.0,
+              "maxDr": 0.0,
+              "patchSlots": 0.0,
+              "gaCompleted": 1.0,
+              "manualValidated": 1.0,
+              "gaValidated": 1.0,
+              "solutionSelected": 1.0
+            }
+          },
+          {
+            "tier": "three",
+            "allocation": {
+              "guardian-bruiser": 600,
+              "duelist-scout": 500,
+              "arcanist-striker": 400
+            },
+            "spentCredits": 1500,
+            "stars": 3,
+            "metrics": {
+              "cost": 0.0,
+              "guardian-bruiser.wr": 0.5928571428571429,
+              "guardian-bruiser.lr": 0.40714285714285714,
+              "guardian-bruiser.dr": 0.0,
+              "guardian-bruiser.averageRounds": 10.361428571428572,
+              "guardian-bruiser.averageTtk": 9.954285714285714,
+              "guardian-bruiser.averageDamage": 13.569029850746269,
+              "guardian-bruiser.standardDeviation": 0.520754612894213,
+              "guardian-bruiser.ciWidth": 0.07260046006401111,
+              "guardian-bruiser.averageHitsToDefeat": 9.954285714285714,
+              "guardian-bruiser.totalSimulations": 700.0,
+              "duelist-scout.wr": 0.6033333333333334,
+              "duelist-scout.lr": 0.39666666666666667,
+              "duelist-scout.dr": 0.0,
+              "duelist-scout.averageRounds": 5.656666666666666,
+              "duelist-scout.averageTtk": 5.656666666666666,
+              "duelist-scout.averageDamage": 21.413671184443135,
+              "duelist-scout.standardDeviation": 0.4752177838904656,
+              "duelist-scout.ciWidth": 0.07805086024392294,
+              "duelist-scout.averageHitsToDefeat": 5.656666666666666,
+              "duelist-scout.totalSimulations": 600.0,
+              "arcanist-striker.wr": 0.646,
+              "arcanist-striker.lr": 0.354,
+              "arcanist-striker.dr": 0.0,
+              "arcanist-striker.averageRounds": 5.132,
+              "arcanist-striker.averageTtk": 4.778,
+              "arcanist-striker.averageDamage": 22.220175805776474,
+              "arcanist-striker.standardDeviation": 0.3504591891883737,
+              "arcanist-striker.ciWidth": 0.08354322152473959,
+              "arcanist-striker.averageHitsToDefeat": 4.778,
+              "arcanist-striker.totalSimulations": 500.0,
+              "maxDr": 0.0,
+              "patchSlots": 0.0,
+              "gaCompleted": 1.0,
+              "manualValidated": 1.0,
+              "gaValidated": 1.0,
+              "solutionSelected": 1.0
+            }
+          }
+        ],
+        "warnings": [],
+        "bestStars": 3,
+        "initialStars": 1,
+        "bestMetrics": {
+          "cost": 0.0,
+          "guardian-bruiser.wr": 0.592857,
+          "guardian-bruiser.lr": 0.407143,
+          "guardian-bruiser.dr": 0.0,
+          "guardian-bruiser.averageRounds": 10.361429,
+          "guardian-bruiser.averageTtk": 9.954286,
+          "guardian-bruiser.averageDamage": 13.56903,
+          "guardian-bruiser.standardDeviation": 0.520755,
+          "guardian-bruiser.ciWidth": 0.0726,
+          "guardian-bruiser.averageHitsToDefeat": 9.954286,
+          "guardian-bruiser.totalSimulations": 700.0,
+          "duelist-scout.wr": 0.603333,
+          "duelist-scout.lr": 0.396667,
+          "duelist-scout.dr": 0.0,
+          "duelist-scout.averageRounds": 5.656667,
+          "duelist-scout.averageTtk": 5.656667,
+          "duelist-scout.averageDamage": 21.413671,
+          "duelist-scout.standardDeviation": 0.475218,
+          "duelist-scout.ciWidth": 0.078051,
+          "duelist-scout.averageHitsToDefeat": 5.656667,
+          "duelist-scout.totalSimulations": 600.0,
+          "arcanist-striker.wr": 0.646,
+          "arcanist-striker.lr": 0.354,
+          "arcanist-striker.dr": 0.0,
+          "arcanist-striker.averageRounds": 5.132,
+          "arcanist-striker.averageTtk": 4.778,
+          "arcanist-striker.averageDamage": 22.220176,
+          "arcanist-striker.standardDeviation": 0.350459,
+          "arcanist-striker.ciWidth": 0.083543,
+          "arcanist-striker.averageHitsToDefeat": 4.778,
+          "arcanist-striker.totalSimulations": 500.0,
+          "maxDr": 0.0,
+          "patchSlots": 0.0,
+          "gaCompleted": 1.0,
+          "manualValidated": 1.0,
+          "gaValidated": 1.0,
+          "solutionSelected": 1.0
+        }
+      },
+      "warnings": [],
+      "stars": 3,
+      "initialStars": 1
+    },
+    "level-08": {
+      "tasks": {},
+      "main": {
+        "candidateCounts": [
+          35,
+          12,
+          13
+        ],
+        "minCost": 17,
+        "budget": 30,
+        "bestConfig": {
+          "player": {
+            "hp": 100,
+            "attack": 16,
+            "defense": 8,
+            "speed": 10,
+            "armorPenetration": 0
+          },
+          "enemy-1": {
+            "hp": 95,
+            "attack": 18,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "enemy-2": {
+            "hp": 100,
+            "attack": 17,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "enemy-3": {
+            "hp": 100,
+            "attack": 18,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          }
+        },
+        "bestStars": 3,
+        "bestMetrics": {
+          "cost": 17.0,
+          "encounter-1.wr": 0.812,
+          "encounter-1.lr": 0.188,
+          "encounter-1.dr": 0.0,
+          "encounter-1.averageRounds": 6.819,
+          "encounter-1.averageTtk": 6.819,
+          "encounter-1.averageDamage": 14.321748,
+          "encounter-1.standardDeviation": 0.385211,
+          "encounter-1.ciWidth": 0.048399,
+          "encounter-1.averageHitsToDefeat": 6.819,
+          "encounter-1.totalSimulations": 1000.0,
+          "encounter-2.wr": 0.602,
+          "encounter-2.lr": 0.398,
+          "encounter-2.dr": 0.0,
+          "encounter-2.averageRounds": 6.999,
+          "encounter-2.averageTtk": 6.999,
+          "encounter-2.averageDamage": 14.316617,
+          "encounter-2.standardDeviation": 0.031623,
+          "encounter-2.ciWidth": 0.060566,
+          "encounter-2.averageHitsToDefeat": 6.999,
+          "encounter-2.totalSimulations": 1000.0,
+          "encounter-3.wr": 0.462,
+          "encounter-3.lr": 0.538,
+          "encounter-3.dr": 0.0,
+          "encounter-3.averageRounds": 6.839,
+          "encounter-3.averageTtk": 6.839,
+          "encounter-3.averageDamage": 14.265975,
+          "encounter-3.standardDeviation": 0.367715,
+          "encounter-3.ciWidth": 0.061684,
+          "encounter-3.averageHitsToDefeat": 6.839,
+          "encounter-3.totalSimulations": 1000.0,
+          "maxDr": 0.0,
+          "patchSlots": 6.0,
+          "gaCompleted": 1.0,
+          "manualValidated": 1.0,
+          "gaValidated": 1.0,
+          "solutionSelected": 1.0
+        },
+        "initialStars": 0,
+        "initialOne": false
+      },
+      "stars": 3,
+      "initialStars": 0
+    },
+    "level-09": {
+      "tasks": {},
+      "main": {
+        "configs": 1521,
+        "jReference": 0.071624,
+        "bestConfig": {
+          "player": {
+            "hp": 100,
+            "attack": 16,
+            "defense": 8,
+            "speed": 10,
+            "armorPenetration": 0
+          },
+          "enemy": {
+            "hp": 95,
+            "attack": 18,
+            "defense": 13,
+            "speed": 8,
+            "armorPenetration": 0
+          }
+        },
+        "bestStars": 3,
+        "bestMetrics": {
+          "cost": 8.0,
+          "wr": 0.597,
+          "lr": 0.403,
+          "dr": 0.0,
+          "averageRounds": 6.836,
+          "averageTtk": 6.836,
+          "averageDamage": 13.687683,
+          "standardDeviation": 0.370461,
+          "ciWidth": 0.060691,
+          "averageHitsToDefeat": 6.836,
+          "totalSimulations": 1000.0,
+          "maxDr": 0.0,
+          "patchSlots": 3.0,
+          "gaCompleted": 1.0,
+          "manualValidated": 1.0,
+          "gaValidated": 1.0,
+          "solutionSelected": 1.0
+        },
+        "objective": 0.071624,
+        "twoStarExists": true,
+        "initialObjective": 36.24999999999999,
+        "initialStars": 1
+      },
+      "stars": 3,
+      "initialStars": 1
+    },
+    "level-10": {
+      "tasks": {},
+      "main": {
+        "candidateCounts": {
+          "guardian": 3,
+          "duelist": 10,
+          "arcanist": 13
+        },
+        "costReference": 8,
+        "bestConfig": {
+          "guardian": {
+            "hp": 125,
+            "attack": 17,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "duelist": {
+            "hp": 95,
+            "attack": 20,
+            "defense": 6,
+            "speed": 13,
+            "armorPenetration": 0
+          },
+          "arcanist": {
+            "hp": 100,
+            "attack": 22,
+            "defense": 7,
+            "speed": 10,
+            "armorPenetration": 0.3
+          },
+          "scout": {
+            "hp": 80,
+            "attack": 16,
+            "defense": 5,
+            "speed": 13,
+            "armorPenetration": 0
+          },
+          "bruiser": {
+            "hp": 140,
+            "attack": 16,
+            "defense": 14,
+            "speed": 7,
+            "armorPenetration": 0
+          },
+          "striker": {
+            "hp": 95,
+            "attack": 22,
+            "defense": 5,
+            "speed": 12,
+            "armorPenetration": 0
+          }
+        },
+        "bestStars": 3,
+        "bestMetrics": {
+          "cost": 8.0,
+          "pairWr.guardian.scout": 1.0,
+          "pairDr.guardian.scout": 0.0,
+          "pairWr.guardian.bruiser": 0.28,
+          "pairDr.guardian.bruiser": 0.0,
+          "pairWr.guardian.striker": 0.447,
+          "pairDr.guardian.striker": 0.0,
+          "pairWr.duelist.scout": 1.0,
+          "pairDr.duelist.scout": 0.0,
+          "pairWr.duelist.bruiser": 0.002,
+          "pairDr.duelist.bruiser": 0.0,
+          "pairWr.duelist.striker": 0.695,
+          "pairDr.duelist.striker": 0.0,
+          "pairWr.arcanist.scout": 1.0,
+          "pairDr.arcanist.scout": 0.0,
+          "pairWr.arcanist.bruiser": 0.388,
+          "pairDr.arcanist.bruiser": 0.0,
+          "pairWr.arcanist.striker": 0.405,
+          "pairDr.arcanist.striker": 0.0,
+          "classWr.guardian": 0.575667,
+          "classWr.duelist": 0.565667,
+          "classWr.arcanist": 0.597667,
+          "spread": 0.032,
+          "maxDr": 0.0,
+          "patchSlots": 6.0,
+          "gaCompleted": 1.0,
+          "manualValidated": 1.0,
+          "gaValidated": 1.0,
+          "solutionSelected": 1.0
+        },
+        "initialStars": 0
+      },
+      "stars": 3,
+      "initialStars": 0
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "levelId": "level-04",
+  "title": "Limited Budget",
+  "chapterId": 2,
+  "customer": "Игровой продюсер",
+  "description": "Продюсер разрешает внести изменения в боевую систему, но устанавливает бюджет на стоимость изменений. Достигните целевых показателей баланса, затратив не больше C ≤ 5. Третья звезда — минимальная стоимость среди допустимых решений.",
+  "problem": "Нужно исправить баланс, не выходя за бюджет изменений.",
+  "projectContext": "Продюсер ограничил объём обновления: на патч выделен бюджет C ≤ 5 и не более двух изменённых характеристик (Patch Slots = 2).",
+  "tutorialText": "Стоимость изменения: C = |ΔHP|/5 + |ΔATK|/1 + |ΔDEF|/1. Patch Slots = 2: менять можно не более двух различных характеристик (изменение одной характеристики на несколько единиц — один слот). Превышение бюджета или Patch Slots блокирует отправку решения. Меняйте сразу несколько характеристик противника, чтобы найти самое дешёвое решение.",
+  "estimatedMinutes": "5–7",
+  "requiresFullVersion": true,
+  "seed": 104001,
+  "simulation": {
+    "previewCount": 200,
+    "evaluationCount": 1000,
+    "rRange": [0.9, 1.1],
+    "evaluationSeed": 104002
+  },
+  "aggregation": "single",
+  "patchSlots": {
+    "limit": 2,
+    "scope": "task",
+    "label": "Patch Slots = 2: не более двух изменённых характеристик"
+  },
+  "diagnostics": [
+    {
+      "id": "test-report",
+      "kind": "test-report",
+      "title": "Test Report",
+      "description": "Исходные показатели боя: Win Rate, Draw Rate и средняя длительность раундов.",
+      "text": "Отчёт рассчитан на исходных характеристиках противника. Сравните его с целевыми диапазонами, чтобы понять, какие характеристики нужно менять.",
+      "taskId": "main"
+    },
+    {
+      "id": "patch-budget",
+      "kind": "patch-budget",
+      "title": "Patch Budget",
+      "description": "Текущее состояние Patch Plan: стоимость изменений и использованные слоты.",
+      "text": "Бюджет: C ≤ 5. Patch Slots: 2. Изменение характеристики на несколько единиц занимает один слот; возврат к исходному значению освобождает слот.",
+      "taskId": "main"
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "main",
+      "title": "Многокритериальная настройка противника",
+      "units": [
+        {
+          "id": "player",
+          "name": "Тренировочный персонаж",
+          "unitType": "player",
+          "stats": {
+            "hp": 100,
+            "attack": 16,
+            "defense": 8,
+            "speed": 10,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "enemy",
+          "name": "Тренировочный противник",
+          "unitType": "enemy",
+          "stats": {
+            "hp": 100,
+            "attack": 19,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        }
+      ],
+      "editableParameters": [
+        {
+          "unitId": "enemy",
+          "stat": "hp",
+          "min": 80,
+          "max": 120,
+          "step": 5
+        },
+        {
+          "unitId": "enemy",
+          "stat": "attack",
+          "min": 14,
+          "max": 22,
+          "step": 1
+        },
+        {
+          "unitId": "enemy",
+          "stat": "defense",
+          "min": 4,
+          "max": 16,
+          "step": 1
+        }
+      ],
+      "scenario": {
+        "kind": "duel",
+        "a": "player",
+        "b": "enemy"
+      },
+      "constraints": [
+        {
+          "type": "costAtMost",
+          "value": 5,
+          "label": "Бюджет изменений C ≤ 5 (превышение блокирует отправку)",
+          "diagnosticHint": "Сократите объём изменений: попробуйте изменить только часть характеристик или меньшую величину."
+        },
+        {
+          "type": "patchSlotsAtMost",
+          "value": 2,
+          "label": "Patch Slots ≤ 2: не более двух изменённых характеристик (превышение блокирует отправку)",
+          "diagnosticHint": "Верните к исходным значениям лишние характеристики, чтобы освободить слоты."
+        }
+      ],
+      "starConditions": {
+        "one": [
+          {
+            "type": "range",
+            "metric": "wr",
+            "min": 0.55,
+            "max": 0.65,
+            "label": "Win Rate игрока 55–65%",
+            "diagnosticHint": "Win Rate вне диапазона: проверьте, какие комбинации HP, ATK и DEF противника дают нужный исход в пределах бюджета."
+          }
+        ],
+        "two": [
+          {
+            "type": "range",
+            "metric": "averageRounds",
+            "min": 6.5,
+            "max": 7.5,
+            "label": "Средняя длительность боя 6.5–7.5 раундов",
+            "diagnosticHint": "Длительность боя зависит от соотношения урона и HP: проверьте, не слишком ли быстро заканчивается бой."
+          },
+          {
+            "type": "costAtMost",
+            "value": 5,
+            "label": "Соблюдение бюджета C ≤ 5"
+          },
+          {
+            "type": "atMost",
+            "metric": "dr",
+            "value": 0.05,
+            "label": "Draw Rate не более 5%"
+          }
+        ],
+        "three": [
+          {
+            "type": "costWithinReference",
+            "key": "minCost",
+            "label": "Минимальная стоимость изменений среди допустимых решений"
+          }
+        ]
+      },
+      "references": {
+        "minCost": 2
+      }
+    }
+  ]
+}

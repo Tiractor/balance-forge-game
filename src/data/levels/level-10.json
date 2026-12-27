@@ -1,0 +1,357 @@
+{
+  "levelId": "level-10",
+  "title": "Final Contract",
+  "chapterId": 3,
+  "customer": "Продюсер обновления",
+  "description": "Студия готовит крупное обновление: одновременно используются три класса персонажей и три типа противников. Проведите девять серий симуляций (3 класса × 3 противника), скорректируйте параметры классов и убедитесь, что ни один класс не получает чрезмерного преимущества. Scout — заведомо лёгкий противник, поэтому индивидуальные границы Win Rate к встречам с ним не применяются (он учитывается в среднем ClassWR). Пары с участием Duelist также исключены из индивидуальных границ: по своим диапазонам он либо уступает Bruiser, либо доминирует над Striker; его баланс контролируется через ClassWR и Spread.",
+  "problem": "Классы неравномерно справляются с тремя типами противников.",
+  "projectContext": "Продюсер готовит финальное обновление PvE-системы. Игровой отдел предоставил общий отчёт о состоянии: три класса встречаются с тремя типами противников, и ни один класс не должен получать чрезмерного преимущества. Выпуск обновления возможен только при выполнении обязательных критериев 1 звезды.",
+  "tutorialText": "ClassWR класса — среднее по трём противникам. Spread — разница между лучшим и худшим ClassWR. Индивидуальные границы применяются к парам Guardian/Arcanist с Bruiser и Striker (Scout и пары Duelist исключены). Роли сохраняются: HP и DEF Guardian выше Duelist, ATK Duelist выше Guardian, PEN Arcanist не ниже 0.25. Выпуск блокируется, если не выполнены обязательные критерии 1★: ClassWR 35–65%, пары Guardian/Arcanist с Bruiser/Striker 20–80% и Draw Rate ≤ 5%. Для трёх звёзд стоимость изменений не должна превышать эталонную. Работайте по фазам: анализ → патч → тестирование → выпуск.",
+  "estimatedMinutes": "10–15",
+  "requiresFullVersion": true,
+  "seed": 110001,
+  "simulation": {
+    "previewCount": 200,
+    "evaluationCount": 1000,
+    "rRange": [0.9, 1.1],
+    "evaluationSeed": 110002
+  },
+  "aggregation": "single",
+  "diagnostics": [
+    {
+      "id": "release-report",
+      "kind": "release-report",
+      "title": "Release Report",
+      "description": "Сводный отчёт о состоянии PvE-системы: Win Rate по девяти парам, ClassWR и Spread на исходной конфигурации.",
+      "text": "Отчёт рассчитан на исходных характеристиках классов и противников. Сравните фактические показатели с обязательными критериями выпуска и целевыми диапазонами.",
+      "taskId": "main"
+    }
+  ],
+  "phases": {
+    "stages": [
+      {
+        "id": "analysis",
+        "title": "Фаза 1. Анализ",
+        "description": "Изучите общий отчёт о состоянии игровой системы и определите проблемные пары.",
+        "requirement": "none"
+      },
+      {
+        "id": "patch",
+        "title": "Фаза 2. Планирование патча",
+        "description": "Сформируйте конфигурацию трёх классов с учётом доступных ограничений и ролей.",
+        "requirement": "diagnostics-viewed"
+      },
+      {
+        "id": "testing",
+        "title": "Фаза 3. Тестирование",
+        "description": "Проведите девять серий симуляций против трёх типов противников и оцените результаты.",
+        "requirement": "patch-created"
+      },
+      {
+        "id": "release",
+        "title": "Фаза 4. Выпуск",
+        "description": "Получите итоговый отчёт и подтвердите готовность обновления при выполнении обязательных критериев.",
+        "requirement": "preview-completed"
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "taskId": "main",
+      "title": "Комплексная балансировка PvE-системы",
+      "units": [
+        {
+          "id": "guardian",
+          "name": "Guardian",
+          "unitType": "class",
+          "stats": {
+            "hp": 130,
+            "attack": 16,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "fortify"
+        },
+        {
+          "id": "duelist",
+          "name": "Duelist",
+          "unitType": "class",
+          "stats": {
+            "hp": 95,
+            "attack": 22,
+            "defense": 6,
+            "speed": 13,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "combo"
+        },
+        {
+          "id": "arcanist",
+          "name": "Arcanist",
+          "unitType": "class",
+          "stats": {
+            "hp": 105,
+            "attack": 24,
+            "defense": 8,
+            "speed": 10,
+            "armorPenetration": 0.3
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "scout",
+          "name": "Scout",
+          "unitType": "enemy",
+          "stats": {
+            "hp": 80,
+            "attack": 16,
+            "defense": 5,
+            "speed": 13,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "bruiser",
+          "name": "Bruiser",
+          "unitType": "enemy",
+          "stats": {
+            "hp": 140,
+            "attack": 16,
+            "defense": 14,
+            "speed": 7,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "striker",
+          "name": "Striker",
+          "unitType": "enemy",
+          "stats": {
+            "hp": 95,
+            "attack": 22,
+            "defense": 5,
+            "speed": 12,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        }
+      ],
+      "editableParameters": [
+        {
+          "unitId": "guardian",
+          "stat": "hp",
+          "min": 120,
+          "max": 150,
+          "step": 5
+        },
+        {
+          "unitId": "guardian",
+          "stat": "attack",
+          "min": 14,
+          "max": 18,
+          "step": 1
+        },
+        {
+          "unitId": "guardian",
+          "stat": "defense",
+          "min": 8,
+          "max": 14,
+          "step": 1
+        },
+        {
+          "unitId": "duelist",
+          "stat": "hp",
+          "min": 90,
+          "max": 110,
+          "step": 5
+        },
+        {
+          "unitId": "duelist",
+          "stat": "attack",
+          "min": 20,
+          "max": 25,
+          "step": 1
+        },
+        {
+          "unitId": "duelist",
+          "stat": "defense",
+          "min": 5,
+          "max": 9,
+          "step": 1
+        },
+        {
+          "unitId": "arcanist",
+          "stat": "hp",
+          "min": 100,
+          "max": 120,
+          "step": 5
+        },
+        {
+          "unitId": "arcanist",
+          "stat": "attack",
+          "min": 20,
+          "max": 25,
+          "step": 1
+        },
+        {
+          "unitId": "arcanist",
+          "stat": "defense",
+          "min": 7,
+          "max": 11,
+          "step": 1
+        },
+        {
+          "unitId": "arcanist",
+          "stat": "armorPenetration",
+          "min": 0.2,
+          "max": 0.4,
+          "step": 0.05
+        }
+      ],
+      "scenario": {
+        "kind": "pve-matrix",
+        "classes": ["guardian", "duelist", "arcanist"],
+        "enemies": ["scout", "bruiser", "striker"]
+      },
+      "constraints": [
+        {
+          "type": "allInRange",
+          "metrics": ["classWr.guardian", "classWr.duelist", "classWr.arcanist"],
+          "min": 0.35,
+          "max": 0.65,
+          "label": "Обязательно для выпуска: средний Win Rate каждого класса 35–65%",
+          "diagnosticHint": "Средний Win Rate класса вне обязательного диапазона: выпуск заблокирован до выполнения критерия 1★. Проверьте самый проблемный класс."
+        },
+        {
+          "type": "allInRange",
+          "metrics": [
+            "pairWr.guardian.bruiser",
+            "pairWr.guardian.striker",
+            "pairWr.arcanist.bruiser",
+            "pairWr.arcanist.striker"
+          ],
+          "min": 0.2,
+          "max": 0.8,
+          "label": "Обязательно для выпуска: пары Guardian/Arcanist с Bruiser/Striker в диапазоне 20–80%",
+          "diagnosticHint": "Одна из обязательных пар выходит за границы 20–80%: выпуск заблокирован. Проверьте экстремальные сочетания."
+        },
+        {
+          "type": "atMost",
+          "metric": "maxDr",
+          "value": 0.05,
+          "label": "Обязательно для выпуска: Draw Rate каждой серии не более 5%",
+          "diagnosticHint": "Слишком высокая доля ничьих блокирует выпуск: проверьте, не затягиваются ли бои до лимита раундов."
+        }
+      ],
+      "starConditions": {
+        "one": [
+          {
+            "type": "allInRange",
+            "metrics": ["classWr.guardian", "classWr.duelist", "classWr.arcanist"],
+            "min": 0.35,
+            "max": 0.65,
+            "label": "Средний Win Rate каждого класса 35–65%"
+          },
+          {
+            "type": "allInRange",
+            "metrics": [
+              "pairWr.guardian.bruiser",
+              "pairWr.guardian.striker",
+              "pairWr.arcanist.bruiser",
+              "pairWr.arcanist.striker"
+            ],
+            "min": 0.2,
+            "max": 0.8,
+            "label": "Отдельные противостояния (Guardian/Arcanist с Bruiser/Striker) в диапазоне 20–80%"
+          },
+          {
+            "type": "atMost",
+            "metric": "maxDr",
+            "value": 0.05,
+            "label": "Draw Rate каждой серии не более 5%"
+          }
+        ],
+        "two": [
+          {
+            "type": "allInRange",
+            "metrics": ["classWr.guardian", "classWr.duelist", "classWr.arcanist"],
+            "min": 0.45,
+            "max": 0.6,
+            "label": "Средний Win Rate каждого класса 45–60%"
+          },
+          {
+            "type": "atMost",
+            "metric": "spread",
+            "value": 0.15,
+            "label": "Spread не более 15 п.п."
+          },
+          {
+            "type": "allInRange",
+            "metrics": [
+              "pairWr.guardian.bruiser",
+              "pairWr.guardian.striker",
+              "pairWr.arcanist.bruiser",
+              "pairWr.arcanist.striker"
+            ],
+            "min": 0.25,
+            "max": 0.75,
+            "label": "Отдельные противостояния (Guardian/Arcanist с Bruiser/Striker) в диапазоне 25–75%"
+          },
+          {
+            "type": "unitStatGreater",
+            "unitA": "guardian",
+            "stat": "hp",
+            "unitB": "duelist",
+            "label": "HP Guardian выше HP Duelist"
+          },
+          {
+            "type": "unitStatGreater",
+            "unitA": "guardian",
+            "stat": "defense",
+            "unitB": "duelist",
+            "label": "DEF Guardian выше DEF Duelist"
+          },
+          {
+            "type": "unitStatGreater",
+            "unitA": "duelist",
+            "stat": "attack",
+            "unitB": "guardian",
+            "label": "ATK Duelist выше ATK Guardian"
+          },
+          {
+            "type": "unitStatAtLeast",
+            "unit": "arcanist",
+            "stat": "armorPenetration",
+            "value": 0.25,
+            "label": "PEN Arcanist не ниже 0.25"
+          },
+          {
+            "type": "atMost",
+            "metric": "maxDr",
+            "value": 0.05,
+            "label": "Draw Rate не более 5%"
+          }
+        ],
+        "three": [
+          {
+            "type": "atMost",
+            "metric": "spread",
+            "value": 0.1,
+            "label": "Spread не более 10 п.п."
+          },
+          {
+            "type": "costWithinReference",
+            "key": "costReference",
+            "label": "Стоимость изменений не превышает эталонную"
+          }
+        ]
+      },
+      "references": {
+        "costReference": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "levelId": "level-06",
+  "seed": 106002,
+  "simulations": 1000,
+  "rRange": [
+    0.9,
+    1.1
+  ],
+  "tasks": [
+    {
+      "taskId": "main",
+      "configuration": {
+        "guardian": {
+          "hp": 130,
+          "attack": 16,
+          "defense": 8,
+          "speed": 8,
+          "armorPenetration": 0
+        },
+        "duelist": {
+          "hp": 95,
+          "attack": 22,
+          "defense": 6,
+          "speed": 13,
+          "armorPenetration": 0
+        },
+        "arcanist": {
+          "hp": 105,
+          "attack": 24,
+          "defense": 8,
+          "speed": 10,
+          "armorPenetration": 0.3
+        }
+      },
+      "scenarios": [
+        {
+          "scenarioId": "pair:guardian:duelist",
+          "kind": "duel",
+          "result": {
+            "totalSimulations": 1000,
+            "wins": 2,
+            "losses": 998,
+            "draws": 0,
+            "winRate": 0.002,
+            "lossRate": 0.998,
+            "drawRate": 0.0,
+            "averageRounds": 6.986,
+            "averageTtk": 5.988,
+            "averageDamage": 14.584168336673347,
+            "standardDeviation": 0.11754921445002552,
+            "confidenceIntervalLower": 0.000548632102457155,
+            "confidenceIntervalUpper": 0.007262958889587807,
+            "seed": 106002,
+            "averageDamageDealtByUnitId": {
+              "guardian": 14.584168336673347,
+              "duelist": 20.234898368164902
+            },
+            "averageDamageReceivedByUnitId": {
+              "guardian": 20.234898368164902,
+              "duelist": 14.584168336673347
+            },
+            "ttkMin": 5,
+            "ttkMax": 6,
+            "ttkMean": 5.988,
+            "ttkStdDev": 0.10893974420691485,
+            "ttkHistogram": [
+              {
+                "attacks": 5,
+                "count": 12
+              },
+              {
+                "attacks": 6,
+                "count": 988
+              }
+            ]
+          },
+          "averageHitsToDefeat": 5.988
+        },
+        {
+          "scenarioId": "pair:guardian:arcanist",
+          "kind": "duel",
+          "result": {
+            "totalSimulations": 1000,
+            "wins": 0,
+            "losses": 1000,
+            "draws": 0,
+            "winRate": 0.0,
+            "lossRate": 1.0,
+            "drawRate": 0.0,
+            "averageRounds": 6.686,
+            "averageTtk": 5.686,
+            "averageDamage": 14.308301090397467,
+            "standardDeviation": 0.4643485970901777,
+            "confidenceIntervalLower": 0.0,
+            "confidenceIntervalUpper": 0.003826898586390522,
+            "seed": 106002,
+            "averageDamageDealtByUnitId": {
+              "guardian": 14.308301090397467,
+              "arcanist": 21.41474723302423
+            },
+            "averageDamageReceivedByUnitId": {
+              "guardian": 21.41474723302423,
+              "arcanist": 14.308301090397467
+            },
+            "ttkMin": 5,
+            "ttkMax": 6,
+            "ttkMean": 5.686,
+            "ttkStdDev": 0.4643485970901777,
+            "ttkHistogram": [
+              {
+                "attacks": 5,
+                "count": 314
+              },
+              {
+                "attacks": 6,
+                "count": 686
+              }
+            ]
+          },
+          "averageHitsToDefeat": 5.686
+        },
+        {
+          "scenarioId": "pair:duelist:arcanist",
+          "kind": "duel",
+          "result": {
+            "totalSimulations": 1000,
+            "wins": 297,
+            "losses": 703,
+            "draws": 0,
+            "winRate": 0.297,
+            "lossRate": 0.703,
+            "drawRate": 0.0,
+            "averageRounds": 4.95,
+            "averageTtk": 4.95,
+            "averageDamage": 20.605050505050507,
+            "standardDeviation": 0.21805400144814432,
+            "confidenceIntervalLower": 0.26949921031879487,
+            "confidenceIntervalUpper": 0.32605451050727974,
+            "seed": 106002,
+            "averageDamageDealtByUnitId": {
+              "duelist": 20.605050505050507,
+              "arcanist": 22.550397592950784
+            },
+            "averageDamageReceivedByUnitId": {
+              "duelist": 22.550397592950784,
+              "arcanist": 20.605050505050507
+            },
+            "ttkMin": 4,
+            "ttkMax": 5,
+            "ttkMean": 4.95,
+            "ttkStdDev": 0.21805400144814432,
+            "ttkHistogram": [
+              {
+                "attacks": 4,
+                "count": 50
+              },
+              {
+                "attacks": 5,
+                "count": 950
+              }
+            ]
+          },
+          "averageHitsToDefeat": 4.95
+        }
+      ]
+    }
+  ]
+}

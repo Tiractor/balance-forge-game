@@ -1,0 +1,203 @@
+{
+  "levelId": "level-05",
+  "seed": 105002,
+  "simulations": 1000,
+  "rRange": [
+    0.9,
+    1.1
+  ],
+  "tasks": [
+    {
+      "taskId": "guardian",
+      "configuration": {
+        "guardian": {
+          "hp": 110,
+          "attack": 16,
+          "defense": 8,
+          "speed": 8,
+          "armorPenetration": 0
+        },
+        "turret": {
+          "hp": 1,
+          "attack": 18,
+          "defense": 0,
+          "speed": 0,
+          "armorPenetration": 0
+        }
+      },
+      "scenarios": [
+        {
+          "scenarioId": "main",
+          "kind": "turret",
+          "result": {
+            "totalSimulations": 1000,
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 0.0,
+            "lossRate": 0.0,
+            "drawRate": 0.0,
+            "averageRounds": 7.459,
+            "averageTtk": 7.459,
+            "averageDamage": 15.707467488939535,
+            "standardDeviation": 0.4985655098054446,
+            "confidenceIntervalLower": 0.0,
+            "confidenceIntervalUpper": 0.003826898586390522,
+            "seed": 105002,
+            "averageDamageDealtByUnitId": {
+              "turret": 15.707467488939535,
+              "guardian": 0.0
+            },
+            "averageDamageReceivedByUnitId": {
+              "turret": 0.0,
+              "guardian": 15.707467488939535
+            },
+            "ttkMin": 7,
+            "ttkMax": 8,
+            "ttkMean": 7.459,
+            "ttkStdDev": 0.4985655098054446,
+            "ttkHistogram": [
+              {
+                "attacks": 7,
+                "count": 541
+              },
+              {
+                "attacks": 8,
+                "count": 459
+              }
+            ]
+          },
+          "averageHitsToDefeat": 7.459
+        }
+      ]
+    },
+    {
+      "taskId": "duelist",
+      "configuration": {
+        "duelist": {
+          "hp": 95,
+          "attack": 18,
+          "defense": 6,
+          "speed": 13,
+          "armorPenetration": 0
+        },
+        "dummy": {
+          "hp": 120,
+          "attack": 0,
+          "defense": 8,
+          "speed": 0,
+          "armorPenetration": 0
+        }
+      },
+      "scenarios": [
+        {
+          "scenarioId": "main",
+          "kind": "dummy",
+          "result": {
+            "totalSimulations": 1000,
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 0.0,
+            "lossRate": 0.0,
+            "drawRate": 0.0,
+            "averageRounds": 7.545,
+            "averageTtk": 7.545,
+            "averageDamage": 16.98489065606362,
+            "standardDeviation": 0.4982200550190837,
+            "confidenceIntervalLower": 0.0,
+            "confidenceIntervalUpper": 0.003826898586390522,
+            "seed": 105002,
+            "averageDamageDealtByUnitId": {
+              "duelist": 16.98489065606362,
+              "dummy": 0.0
+            },
+            "averageDamageReceivedByUnitId": {
+              "duelist": 0.0,
+              "dummy": 16.98489065606362
+            },
+            "ttkMin": 7,
+            "ttkMax": 8,
+            "ttkMean": 7.545,
+            "ttkStdDev": 0.4982200550190837,
+            "ttkHistogram": [
+              {
+                "attacks": 7,
+                "count": 455
+              },
+              {
+                "attacks": 8,
+                "count": 545
+              }
+            ]
+          },
+          "averageHitsToDefeat": 7.545
+        }
+      ]
+    },
+    {
+      "taskId": "arcanist",
+      "configuration": {
+        "arcanist": {
+          "hp": 105,
+          "attack": 18,
+          "defense": 8,
+          "speed": 10,
+          "armorPenetration": 0.1
+        },
+        "dummy": {
+          "hp": 140,
+          "attack": 0,
+          "defense": 30,
+          "speed": 0,
+          "armorPenetration": 0
+        }
+      },
+      "scenarios": [
+        {
+          "scenarioId": "main",
+          "kind": "dummy",
+          "result": {
+            "totalSimulations": 1000,
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 0.0,
+            "lossRate": 0.0,
+            "drawRate": 0.0,
+            "averageRounds": 10.825,
+            "averageTtk": 10.825,
+            "averageDamage": 13.67621247113164,
+            "standardDeviation": 0.3801572299976915,
+            "confidenceIntervalLower": 0.0,
+            "confidenceIntervalUpper": 0.003826898586390522,
+            "seed": 105002,
+            "averageDamageDealtByUnitId": {
+              "arcanist": 13.67621247113164,
+              "dummy": 0.0
+            },
+            "averageDamageReceivedByUnitId": {
+              "arcanist": 0.0,
+              "dummy": 13.67621247113164
+            },
+            "ttkMin": 10,
+            "ttkMax": 11,
+            "ttkMean": 10.825,
+            "ttkStdDev": 0.3801572299976915,
+            "ttkHistogram": [
+              {
+                "attacks": 10,
+                "count": 175
+              },
+              {
+                "attacks": 11,
+                "count": 825
+              }
+            ]
+          },
+          "averageHitsToDefeat": 10.825
+        }
+      ]
+    }
+  ]
+}

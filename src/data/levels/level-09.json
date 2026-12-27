@@ -1,0 +1,187 @@
+{
+  "levelId": "level-09",
+  "title": "Automated Balance",
+  "chapterId": 3,
+  "customer": "Лаборатория баланса",
+  "description": "Студия разработала экспериментальную систему автоматизированной балансировки (генетический алгоритм). Настройте характеристики противника вручную, запустите автоматический поиск, сравните два решения и выберите итоговую конфигурацию. Целевая функция J оценивает отклонение от WR = 60%, средней длительности 7 раундов и стоимости изменений.",
+  "problem": "Нужно проверить эффективность автоматической балансировки и сравнить её с ручной.",
+  "projectContext": "Лаборатория баланса разработала экспериментальную систему автоматизированной балансировки (генетический алгоритм). Вам нужно подготовить ручную конфигурацию, запустить GA, сравнить оба решения на Validation Seed и выбрать итоговую конфигурацию.",
+  "tutorialText": "J(θ) = ((WR − 0.60)/0.10)² + ((AT − 7)/2)² + 0.1·(C/10)². Чем меньше J, тем лучше. GA обучается на Training Seed (500 симуляций на кандидата), а финальная проверка обеих конфигураций (ручной и автоматической) идёт на Validation Seed (1000 симуляций). GA обязателен для любой оценки: сохраните ручную конфигурацию, запустите автобалансировку, просмотрите сравнение и выберите итоговое решение. Для трёх звёзд выбранная конфигурация должна быть не хуже эталонной более чем на 0.05 по J.",
+  "estimatedMinutes": "8–12",
+  "requiresFullVersion": true,
+  "seed": 109001,
+  "simulation": {
+    "previewCount": 200,
+    "evaluationCount": 1000,
+    "rRange": [0.9, 1.1],
+    "evaluationSeed": 109002,
+    "trainingSeed": 109003,
+    "gaSeed": 109004
+  },
+  "genetic": {
+    "populationSize": 20,
+    "maxGenerations": 15,
+    "elitism": 2,
+    "crossoverProbability": 0.8,
+    "mutationProbability": 0.1,
+    "candidateSimulations": 500,
+    "stagnationGenerations": 5,
+    "stagnationEpsilon": 0.001
+  },
+  "aggregation": "single",
+  "diagnostics": [
+    {
+      "id": "balance-report",
+      "kind": "balance-report",
+      "title": "Balance Report",
+      "description": "Исходные показатели: Win Rate, длительность боя и значение целевой функции J.",
+      "text": "Отчёт рассчитан на исходной конфигурации противника. Обратите внимание, какие компоненты J вносят наибольший вклад в отклонение от цели.",
+      "taskId": "main"
+    },
+    {
+      "id": "optimization-history",
+      "kind": "optimization-history",
+      "title": "Optimization History",
+      "description": "История оптимизации GA: лучшее значение целевой функции по поколениям.",
+      "text": "После запуска автобалансировки здесь появится график изменения лучшего J по поколениям.",
+      "taskId": "main"
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "main",
+      "title": "Ручная и автоматическая балансировка противника",
+      "units": [
+        {
+          "id": "player",
+          "name": "Тренировочный персонаж",
+          "unitType": "player",
+          "stats": {
+            "hp": 100,
+            "attack": 16,
+            "defense": 8,
+            "speed": 10,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "enemy",
+          "name": "Противник",
+          "unitType": "enemy",
+          "stats": {
+            "hp": 120,
+            "attack": 20,
+            "defense": 12,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        }
+      ],
+      "editableParameters": [
+        {
+          "unitId": "enemy",
+          "stat": "hp",
+          "min": 80,
+          "max": 140,
+          "step": 5
+        },
+        {
+          "unitId": "enemy",
+          "stat": "attack",
+          "min": 14,
+          "max": 22,
+          "step": 1
+        },
+        {
+          "unitId": "enemy",
+          "stat": "defense",
+          "min": 4,
+          "max": 16,
+          "step": 1
+        }
+      ],
+      "scenario": {
+        "kind": "duel",
+        "a": "player",
+        "b": "enemy"
+      },
+      "objective": {
+        "type": "j-distance",
+        "targetWinRate": 0.6,
+        "winRateScale": 0.1,
+        "targetRounds": 7,
+        "roundsScale": 2,
+        "costWeight": 0.1,
+        "costScale": 10
+      },
+      "starConditions": {
+        "one": [
+          {
+            "type": "equals",
+            "metric": "gaCompleted",
+            "value": 1,
+            "label": "Генетический алгоритм завершил поиск и вернул допустимую конфигурацию",
+            "diagnosticHint": "Запустите автобалансировку: GA обязателен для оценки уровня."
+          },
+          {
+            "type": "equals",
+            "metric": "manualValidated",
+            "value": 1,
+            "label": "Ручная конфигурация сохранена и проверена на Validation Seed",
+            "diagnosticHint": "Настройте параметры вручную и проведите проверку ручной конфигурации."
+          },
+          {
+            "type": "equals",
+            "metric": "gaValidated",
+            "value": 1,
+            "label": "Автоматическая конфигурация проверена на Validation Seed",
+            "diagnosticHint": "После запуска GA обе конфигурации проверяются автоматически при отправке решения."
+          },
+          {
+            "type": "equals",
+            "metric": "solutionSelected",
+            "value": 1,
+            "label": "Итоговая конфигурация выбрана (ручная или автоматическая)",
+            "diagnosticHint": "Просмотрите сравнение решений и выберите итоговую конфигурацию."
+          }
+        ],
+        "two": [
+          {
+            "type": "range",
+            "metric": "wr",
+            "min": 0.55,
+            "max": 0.65,
+            "label": "Финальная проверка: Win Rate 55–65%",
+            "diagnosticHint": "Win Rate выбранной конфигурации вне диапазона: проверьте атаку и защиту противника, а также стоимость изменений."
+          },
+          {
+            "type": "range",
+            "metric": "averageRounds",
+            "min": 6.5,
+            "max": 7.5,
+            "label": "Финальная проверка: средняя длительность 6.5–7.5 раундов",
+            "diagnosticHint": "Длительность боя выбранной конфигурации вне диапазона: проверьте HP противника и урон сторон."
+          },
+          {
+            "type": "atMost",
+            "metric": "dr",
+            "value": 0.05,
+            "label": "Draw Rate не более 5%"
+          }
+        ],
+        "three": [
+          {
+            "type": "objectiveWithinReference",
+            "epsilon": 0.05,
+            "label": "J выбранной конфигурации не хуже эталонного J более чем на 0.05"
+          }
+        ]
+      },
+      "references": {
+        "jReference": 0.071624
+      }
+    }
+  ]
+}

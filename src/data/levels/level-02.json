@@ -1,0 +1,120 @@
+{
+  "levelId": "level-02",
+  "title": "Survivability",
+  "chapterId": 1,
+  "customer": "Отдел геймдизайна",
+  "description": "Противник оказался слишком живучим: игрокам приходится тратить слишком много времени на уничтожение одной цели. Настройте запас здоровья тренировочного манекена так, чтобы среднее время уничтожения (TTK) попало в целевой диапазон.",
+  "problem": "Манекен слишком прочный: бои затягиваются.",
+  "projectContext": "Отдел геймдизайна жалуется, что тренировочный манекен стал слишком живучим: новички тратят на его уничтожение слишком много времени. Важно оценивать не только среднее TTK, но и разброс результатов.",
+  "tutorialText": "HP напрямую влияет на то, сколько атак потребуется, чтобы уничтожить цель. TTK — среднее число атак до уничтожения манекена. Случайный множитель R создаёт разброс: смотрите не только на среднее, но и на минимум, максимум и стандартное отклонение распределения TTK.",
+  "estimatedMinutes": "3–5",
+  "requiresFullVersion": false,
+  "seed": 102001,
+  "simulation": {
+    "previewCount": 200,
+    "evaluationCount": 1000,
+    "rRange": [0.9, 1.1],
+    "evaluationSeed": 102002
+  },
+  "aggregation": "single",
+  "diagnostics": [
+    {
+      "id": "ttk-report",
+      "kind": "ttk-report",
+      "title": "TTK Report",
+      "description": "Распределение TTK на исходной конфигурации: минимум, максимум, среднее и стандартное отклонение числа атак.",
+      "text": "Одно среднее значение не показывает разброс. Сравните минимум и максимум: при широком разбросе часть боёв может занимать заметно больше атак, чем показывает среднее.",
+      "taskId": "main"
+    },
+    {
+      "id": "ttk-histogram",
+      "kind": "ttk-report",
+      "title": "Distribution Histogram",
+      "description": "Гистограмма распределения числа атак до уничтожения манекена.",
+      "text": "Столбцы показывают, сколько раз встречалось каждое значение TTK на исходной конфигурации.",
+      "taskId": "main",
+      "showHistogram": true
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "main",
+      "title": "Настройка HP тренировочного манекена",
+      "units": [
+        {
+          "id": "player",
+          "name": "Тренировочный персонаж",
+          "unitType": "player",
+          "stats": {
+            "hp": 100,
+            "attack": 16,
+            "defense": 8,
+            "speed": 10,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "dummy",
+          "name": "Training Dummy",
+          "unitType": "dummy",
+          "stats": {
+            "hp": 150,
+            "attack": 0,
+            "defense": 8,
+            "speed": 0,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        }
+      ],
+      "editableParameters": [
+        {
+          "unitId": "dummy",
+          "stat": "hp",
+          "min": 70,
+          "max": 150,
+          "step": 5
+        }
+      ],
+      "scenario": {
+        "kind": "dummy",
+        "attacker": "player",
+        "dummy": "dummy"
+      },
+      "starConditions": {
+        "one": [
+          {
+            "type": "range",
+            "metric": "averageTtk",
+            "min": 6.5,
+            "max": 8.0,
+            "label": "Средний TTK 6.5–8.0 атак",
+            "diagnosticHint": "Средний TTK вне диапазона: проверьте HP манекена и посмотрите на распределение TTK."
+          }
+        ],
+        "two": [
+          {
+            "type": "range",
+            "metric": "averageTtk",
+            "min": 6.8,
+            "max": 7.5,
+            "label": "Средний TTK 6.8–7.5 атак",
+            "diagnosticHint": "Целевой TTK уже: проверьте, какое изменение HP даёт нужный средний TTK с учётом разброса."
+          }
+        ],
+        "three": [
+          {
+            "type": "costWithinReference",
+            "key": "minCost",
+            "label": "Минимальная стоимость изменения HP",
+            "diagnosticHint": "Попробуйте найти более близкое к исходному значение HP, при котором средний TTK всё ещё попадает в диапазон."
+          }
+        ]
+      },
+      "references": {
+        "minCost": 10
+      }
+    }
+  ]
+}

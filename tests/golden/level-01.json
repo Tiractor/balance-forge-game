@@ -1,0 +1,75 @@
+{
+  "levelId": "level-01",
+  "seed": 101002,
+  "simulations": 1000,
+  "rRange": [
+    0.9,
+    1.1
+  ],
+  "tasks": [
+    {
+      "taskId": "main",
+      "configuration": {
+        "player": {
+          "hp": 100,
+          "attack": 16,
+          "defense": 8,
+          "speed": 10,
+          "armorPenetration": 0
+        },
+        "enemy": {
+          "hp": 100,
+          "attack": 19,
+          "defense": 8,
+          "speed": 8,
+          "armorPenetration": 0
+        }
+      },
+      "scenarios": [
+        {
+          "scenarioId": "main",
+          "kind": "duel",
+          "result": {
+            "totalSimulations": 1000,
+            "wins": 80,
+            "losses": 920,
+            "draws": 0,
+            "winRate": 0.08,
+            "lossRate": 0.92,
+            "drawRate": 0.0,
+            "averageRounds": 6.136,
+            "averageTtk": 6.136,
+            "averageDamage": 14.312744458930899,
+            "standardDeviation": 0.3429600875052672,
+            "confidenceIntervalLower": 0.06474778552394919,
+            "confidenceIntervalUpper": 0.09846680928861887,
+            "seed": 101002,
+            "averageDamageDealtByUnitId": {
+              "player": 14.312744458930899,
+              "enemy": 17.076287978863938
+            },
+            "averageDamageReceivedByUnitId": {
+              "player": 17.076287978863938,
+              "enemy": 14.312744458930899
+            },
+            "ttkMin": 6,
+            "ttkMax": 7,
+            "ttkMean": 6.136,
+            "ttkStdDev": 0.3429600875052672,
+            "ttkHistogram": [
+              {
+                "attacks": 6,
+                "count": 864
+              },
+              {
+                "attacks": 7,
+                "count": 136
+              }
+            ]
+          },
+          "averageHitsToDefeat": 6.136
+        }
+      ]
+    }
+  ]
+}

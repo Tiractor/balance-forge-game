@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Balance Forge</string>
+    <string name="title_activity_main">Balance Forge</string>
+    <string name="package_name">com.balanceforge.app</string>
+    <string name="custom_url_scheme">com.balanceforge.app</string>
+</resources>

@@ -1,0 +1,138 @@
+{
+  "levelId": "level-01",
+  "title": "First Assignment",
+  "chapterId": 1,
+  "customer": "Отдел тестирования",
+  "description": "В текущей версии игры тренировочный противник обладает чрезмерно высокой силой атаки, и новички слишком часто проигрывают первые сражения. Измените ATK противника так, чтобы вероятность победы игрока попала в целевой диапазон.",
+  "problem": "Противник слишком силён: новички проигрывают большинство первых боёв.",
+  "projectContext": "В последнем обновлении изменились характеристики тяжёлых противников. После этого количество поражений новичков увеличилось. Отдел тестирования подозревает, что проблема связана с атакующими параметрами.",
+  "tutorialText": "Чем выше ATK противника, тем больше урона он наносит за атаку. Снижая ATK, вы повышаете шансы игрока на победу. Следите за Win Rate и средней длительностью боя.",
+  "estimatedMinutes": "3–5",
+  "requiresFullVersion": false,
+  "seed": 101001,
+  "simulation": {
+    "previewCount": 200,
+    "evaluationCount": 1000,
+    "rRange": [0.9, 1.1],
+    "evaluationSeed": 101002
+  },
+  "aggregation": "single",
+  "diagnostics": [
+    {
+      "id": "combat-report",
+      "kind": "combat-report",
+      "title": "Combat Report",
+      "description": "Сводка по исходной конфигурации боя: средний наносимый и получаемый урон игрока, длительность боя, доля поражений и Win Rate.",
+      "text": "Отчёт рассчитан на исходных характеристиках уровня. Обратите внимание, какой из параметров противника сильнее всего влияет на долю поражений игрока.",
+      "taskId": "main"
+    },
+    {
+      "id": "combat-log",
+      "kind": "combat-log",
+      "title": "Combat Log (пример боя)",
+      "description": "Пошаговый журнал одного сражения (simIndex = 0): раунд, атакующий, ATK, DEF, RNG, базовый и итоговый урон, изменение HP.",
+      "text": "Журнал фиксирует фиксированный бой из последовательности preview seed и не зависит от выбранных вами параметров.",
+      "taskId": "main",
+      "scenarioIds": ["main"]
+    }
+  ],
+  "diagnosticQuestion": {
+    "id": "l1-hypothesis",
+    "prompt": "Какой параметр противника, предположительно, вызывает проблему?",
+    "options": [
+      { "id": "hp", "label": "HP" },
+      { "id": "atk", "label": "ATK" },
+      { "id": "def", "label": "DEF" }
+    ],
+    "correctOptionId": "atk",
+    "correctFeedback": "Верно: атака противника определяет наносимый им урон за ход. Проверьте, как изменение ATK влияет на Win Rate.",
+    "incorrectFeedback": "Обратите внимание на отчёт и журнал боя: какой параметр напрямую определяет урон, который противник наносит игроку? Можно выбрать другой вариант."
+  },
+  "tasks": [
+    {
+      "taskId": "main",
+      "title": "Балансировка ATK противника",
+      "units": [
+        {
+          "id": "player",
+          "name": "Тренировочный персонаж",
+          "unitType": "player",
+          "stats": {
+            "hp": 100,
+            "attack": 16,
+            "defense": 8,
+            "speed": 10,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "enemy",
+          "name": "Тренировочный противник",
+          "unitType": "enemy",
+          "stats": {
+            "hp": 100,
+            "attack": 19,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        }
+      ],
+      "editableParameters": [
+        {
+          "unitId": "enemy",
+          "stat": "attack",
+          "min": 14,
+          "max": 22,
+          "step": 1
+        }
+      ],
+      "scenario": {
+        "kind": "duel",
+        "a": "player",
+        "b": "enemy"
+      },
+      "starConditions": {
+        "one": [
+          {
+            "type": "range",
+            "metric": "wr",
+            "min": 0.55,
+            "max": 0.65,
+            "label": "Win Rate игрока 55–65%",
+            "diagnosticHint": "Win Rate вне целевого диапазона: проверьте, насколько сильно ATK противника влияет на исход боя."
+          },
+          {
+            "type": "atMost",
+            "metric": "dr",
+            "value": 0.05,
+            "label": "Draw Rate не более 5%"
+          }
+        ],
+        "two": [
+          {
+            "type": "range",
+            "metric": "averageRounds",
+            "min": 6.5,
+            "max": 7.5,
+            "label": "Средняя длительность боя 6.5–7.5 раундов",
+            "diagnosticHint": "Длительность боя вне диапазона: при более высокой атаке противника бой заканчивается раньше. Проверьте баланс между силой противника и длительностью."
+          }
+        ],
+        "three": [
+          {
+            "type": "costWithinReference",
+            "key": "minCost",
+            "label": "Минимальная стоимость изменения ATK",
+            "diagnosticHint": "Попробуйте найти более близкое к исходному значение ATK, при котором цель по Win Rate и длительности всё ещё достигается."
+          }
+        ]
+      },
+      "references": {
+        "minCost": 2
+      }
+    }
+  ]
+}

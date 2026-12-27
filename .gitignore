@@ -1,0 +1,12 @@
+node_modules/
+dist/
+dist-capacitor/
+dev-dist/
+coverage/
+playwright-report/
+test-results/
+*.local
+.DS_Store
+__pycache__/
+*.pyc
+.pytest_cache/

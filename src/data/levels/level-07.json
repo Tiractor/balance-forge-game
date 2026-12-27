@@ -1,0 +1,280 @@
+{
+  "levelId": "level-07",
+  "title": "Random Factor",
+  "chapterId": 2,
+  "customer": "Аналитический отдел",
+  "description": "Отдел тестирования собрал предварительные данные по трём игровым сценариям, но результаты коротких серий недостоверны. Распределите бюджет QA Credits между сценариями так, чтобы по каждому сценарию получить Win Rate в диапазоне 55–65% и достаточно узкий доверительный интервал.",
+  "problem": "Случайный разброс делает результаты коротких серий недостоверными, а бюджет тестирования ограничен.",
+  "projectContext": "Перед релизом аналитический отдел получил три пилотных отчёта (Guardian против Bruiser, Duelist против Scout, Arcanist против Striker). Пилотные серии по 100 симуляций показали большой разброс, поэтому отдел выделил ограниченный бюджет QA Credits на дополнительные прогоны.",
+  "tutorialText": "Случайный множитель здесь широкий: R ~ U(0.75, 1.25). Пилотная выборка каждого сценария — первые 100 симуляций фиксированной последовательности; дополнительные симуляции продолжают ту же последовательность (итог = 100 + дополнительные). Бюджет QA Credits = 1500 дополнительных симуляций, минимум 100 дополнительных на сценарий (итог не меньше 200), шаг распределения — 100. У каждого сценария свой seed. Ширина 95% интервала Уилсона: 200 → ~13.5 п.п., 500 → ~8.6 п.п., 600 → ~7.8 п.п., 700 → ~7.3 п.п.",
+  "estimatedMinutes": "7–10",
+  "requiresFullVersion": true,
+  "seed": 107001,
+  "simulation": {
+    "previewCount": 200,
+    "evaluationCount": 1000,
+    "rRange": [0.75, 1.25],
+    "evaluationSeed": 107001,
+    "testPlan": {
+      "pilotN": 100,
+      "budget": 1500,
+      "minAdditional": 100,
+      "minTotalSample": 200,
+      "allocationStep": 100,
+      "scenarios": [
+        {
+          "id": "guardian-bruiser",
+          "label": "Guardian против Bruiser",
+          "priority": "critical",
+          "seed": 207001,
+          "ciTwoStars": 0.08,
+          "ciThreeStars": 0.075
+        },
+        {
+          "id": "duelist-scout",
+          "label": "Duelist против Scout",
+          "priority": "normal",
+          "seed": 207007,
+          "ciTwoStars": 0.09,
+          "ciThreeStars": 0.08
+        },
+        {
+          "id": "arcanist-striker",
+          "label": "Arcanist против Striker",
+          "priority": "low",
+          "seed": 207003,
+          "ciThreeStars": 0.09
+        }
+      ]
+    }
+  },
+  "aggregation": "single",
+  "diagnostics": [
+    {
+      "id": "test-planning",
+      "kind": "test-planning",
+      "title": "Test Planning Report",
+      "description": "Пилотные результаты по трём сценариям (первые 100 симуляций каждого) и целевые пороги точности.",
+      "text": "Пилотная выборка показывает предварительные Win Rate и ширину доверительного интервала. Критичный сценарий требует самой высокой точности, низкий приоритет — самой низкой. Бюджет дополнительных симуляций ограничен.",
+      "taskId": "main"
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "main",
+      "title": "Распределение бюджета QA Credits",
+      "description": "Параметры юнитов заблокированы. Распределите дополнительные симуляции между тремя сценариями и проведите испытание: важно получить WR 55–65% во всех сценариях и достичь требуемой ширины доверительного интервала.",
+      "units": [
+        {
+          "id": "guardian",
+          "name": "Guardian",
+          "unitType": "class",
+          "stats": {
+            "hp": 130,
+            "attack": 16,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "fortify"
+        },
+        {
+          "id": "bruiser",
+          "name": "Bruiser",
+          "unitType": "enemy",
+          "stats": {
+            "hp": 135,
+            "attack": 14,
+            "defense": 14,
+            "speed": 9,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "duelist",
+          "name": "Duelist",
+          "unitType": "class",
+          "stats": {
+            "hp": 95,
+            "attack": 22,
+            "defense": 6,
+            "speed": 13,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "combo"
+        },
+        {
+          "id": "scout",
+          "name": "Scout",
+          "unitType": "enemy",
+          "stats": {
+            "hp": 120,
+            "attack": 20,
+            "defense": 6,
+            "speed": 13,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "arcanist",
+          "name": "Arcanist",
+          "unitType": "class",
+          "stats": {
+            "hp": 105,
+            "attack": 24,
+            "defense": 8,
+            "speed": 10,
+            "armorPenetration": 0.3
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "striker",
+          "name": "Striker",
+          "unitType": "enemy",
+          "stats": {
+            "hp": 105,
+            "attack": 22,
+            "defense": 9,
+            "speed": 12,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        }
+      ],
+      "editableParameters": [],
+      "scenario": {
+        "kind": "scenario-group",
+        "scenarios": [
+          {
+            "id": "guardian-bruiser",
+            "kind": "duel",
+            "a": "guardian",
+            "b": "bruiser"
+          },
+          {
+            "id": "duelist-scout",
+            "kind": "duel",
+            "a": "duelist",
+            "b": "scout"
+          },
+          {
+            "id": "arcanist-striker",
+            "kind": "duel",
+            "a": "arcanist",
+            "b": "striker"
+          }
+        ]
+      },
+      "starConditions": {
+        "one": [
+          {
+            "type": "range",
+            "metric": "guardian-bruiser.wr",
+            "min": 0.55,
+            "max": 0.65,
+            "label": "Guardian против Bruiser: Win Rate 55–65%",
+            "diagnosticHint": "WR критичного сценария вне диапазона: проверьте, не перераспределён ли бюджет в ущерб другим сценариям."
+          },
+          {
+            "type": "atMost",
+            "metric": "guardian-bruiser.dr",
+            "value": 0.05,
+            "label": "Guardian против Bruiser: Draw Rate не более 5%"
+          },
+          {
+            "type": "atLeast",
+            "metric": "guardian-bruiser.totalSimulations",
+            "value": 200,
+            "label": "Guardian против Bruiser: итоговая выборка не меньше 200",
+            "diagnosticHint": "Итоговая выборка сценария мала: добавьте симуляции сверх пилотных 100."
+          },
+          {
+            "type": "range",
+            "metric": "duelist-scout.wr",
+            "min": 0.55,
+            "max": 0.65,
+            "label": "Duelist против Scout: Win Rate 55–65%",
+            "diagnosticHint": "WR сценария вне диапазона: проверьте распределение бюджета и итоговую выборку."
+          },
+          {
+            "type": "atMost",
+            "metric": "duelist-scout.dr",
+            "value": 0.05,
+            "label": "Duelist против Scout: Draw Rate не более 5%"
+          },
+          {
+            "type": "atLeast",
+            "metric": "duelist-scout.totalSimulations",
+            "value": 200,
+            "label": "Duelist против Scout: итоговая выборка не меньше 200",
+            "diagnosticHint": "Итоговая выборка сценария мала: добавьте симуляции сверх пилотных 100."
+          },
+          {
+            "type": "range",
+            "metric": "arcanist-striker.wr",
+            "min": 0.55,
+            "max": 0.65,
+            "label": "Arcanist против Striker: Win Rate 55–65%",
+            "diagnosticHint": "WR сценария вне диапазона: проверьте распределение бюджета и итоговую выборку."
+          },
+          {
+            "type": "atMost",
+            "metric": "arcanist-striker.dr",
+            "value": 0.05,
+            "label": "Arcanist против Striker: Draw Rate не более 5%"
+          },
+          {
+            "type": "atLeast",
+            "metric": "arcanist-striker.totalSimulations",
+            "value": 200,
+            "label": "Arcanist против Striker: итоговая выборка не меньше 200",
+            "diagnosticHint": "Итоговая выборка сценария мала: добавьте симуляции сверх пилотных 100."
+          }
+        ],
+        "two": [
+          {
+            "type": "atMost",
+            "metric": "guardian-bruiser.ciWidth",
+            "value": 0.08,
+            "label": "Guardian против Bruiser (Critical): ширина 95% CI не более 8.0 п.п.",
+            "diagnosticHint": "Критичному сценарию не хватает точности: увеличьте его итоговую выборку."
+          },
+          {
+            "type": "atMost",
+            "metric": "duelist-scout.ciWidth",
+            "value": 0.09,
+            "label": "Duelist против Scout (Normal): ширина 95% CI не более 9.0 п.п.",
+            "diagnosticHint": "Сценарию со средним приоритетом не хватает точности: увеличьте его итоговую выборку."
+          }
+        ],
+        "three": [
+          {
+            "type": "atMost",
+            "metric": "guardian-bruiser.ciWidth",
+            "value": 0.075,
+            "label": "Guardian против Bruiser (Critical): ширина 95% CI не более 7.5 п.п.",
+            "diagnosticHint": "Для трёх звёзд критичному сценарию нужна максимальная точность: распределите бюджет с приоритетом Critical."
+          },
+          {
+            "type": "atMost",
+            "metric": "duelist-scout.ciWidth",
+            "value": 0.08,
+            "label": "Duelist против Scout (Normal): ширина 95% CI не более 8.0 п.п.",
+            "diagnosticHint": "Для трёх звёзд сценарию Normal нужно больше симуляций, но не в ущерб Critical."
+          },
+          {
+            "type": "atMost",
+            "metric": "arcanist-striker.ciWidth",
+            "value": 0.09,
+            "label": "Arcanist против Striker (Low): ширина 95% CI не более 9.0 п.п.",
+            "diagnosticHint": "Сценарий низкого приоритета тоже требует минимальной точности для трёх звёзд."
+          }
+        ]
+      },
+      "references": {}
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "levelId": "level-08",
+  "seed": 108002,
+  "simulations": 1000,
+  "rRange": [
+    0.9,
+    1.1
+  ],
+  "tasks": [
+    {
+      "taskId": "main",
+      "configuration": {
+        "player": {
+          "hp": 100,
+          "attack": 16,
+          "defense": 8,
+          "speed": 10,
+          "armorPenetration": 0
+        },
+        "enemy-1": {
+          "hp": 110,
+          "attack": 20,
+          "defense": 8,
+          "speed": 8,
+          "armorPenetration": 0
+        },
+        "enemy-2": {
+          "hp": 120,
+          "attack": 20,
+          "defense": 8,
+          "speed": 8,
+          "armorPenetration": 0
+        },
+        "enemy-3": {
+          "hp": 110,
+          "attack": 21,
+          "defense": 8,
+          "speed": 8,
+          "armorPenetration": 0
+        }
+      },
+      "scenarios": [
+        {
+          "scenarioId": "encounter-1",
+          "kind": "duel",
+          "result": {
+            "totalSimulations": 1000,
+            "wins": 0,
+            "losses": 1000,
+            "draws": 0,
+            "winRate": 0.0,
+            "lossRate": 1.0,
+            "drawRate": 0.0,
+            "averageRounds": 6.0,
+            "averageTtk": 6.0,
+            "averageDamage": 14.322333333333333,
+            "standardDeviation": 0.0,
+            "confidenceIntervalLower": 0.0,
+            "confidenceIntervalUpper": 0.003826898586390522,
+            "seed": 108002,
+            "averageDamageDealtByUnitId": {
+              "player": 14.322333333333333,
+              "enemy-1": 18.0325
+            },
+            "averageDamageReceivedByUnitId": {
+              "player": 18.0325,
+              "enemy-1": 14.322333333333333
+            },
+            "ttkMin": 6,
+            "ttkMax": 6,
+            "ttkMean": 6.0,
+            "ttkStdDev": 0.0,
+            "ttkHistogram": [
+              {
+                "attacks": 6,
+                "count": 1000
+              }
+            ]
+          },
+          "averageHitsToDefeat": 6.0
+        },
+        {
+          "scenarioId": "encounter-2",
+          "kind": "duel",
+          "result": {
+            "totalSimulations": 1000,
+            "wins": 0,
+            "losses": 1000,
+            "draws": 0,
+            "winRate": 0.0,
+            "lossRate": 1.0,
+            "drawRate": 0.0,
+            "averageRounds": 6.0,
+            "averageTtk": 6.0,
+            "averageDamage": 14.320333333333334,
+            "standardDeviation": 0.0,
+            "confidenceIntervalLower": 0.0,
+            "confidenceIntervalUpper": 0.003826898586390522,
+            "seed": 108002,
+            "averageDamageDealtByUnitId": {
+              "player": 14.320333333333334,
+              "enemy-2": 18.016833333333334
+            },
+            "averageDamageReceivedByUnitId": {
+              "player": 18.016833333333334,
+              "enemy-2": 14.320333333333334
+            },
+            "ttkMin": 6,
+            "ttkMax": 6,
+            "ttkMean": 6.0,
+            "ttkStdDev": 0.0,
+            "ttkHistogram": [
+              {
+                "attacks": 6,
+                "count": 1000
+              }
+            ]
+          },
+          "averageHitsToDefeat": 6.0
+        },
+        {
+          "scenarioId": "encounter-3",
+          "kind": "duel",
+          "result": {
+            "totalSimulations": 1000,
+            "wins": 0,
+            "losses": 1000,
+            "draws": 0,
+            "winRate": 0.0,
+            "lossRate": 1.0,
+            "drawRate": 0.0,
+            "averageRounds": 5.963,
+            "averageTtk": 5.963,
+            "averageDamage": 14.264128794231091,
+            "standardDeviation": 0.1888562063228696,
+            "confidenceIntervalLower": 0.0,
+            "confidenceIntervalUpper": 0.003826898586390522,
+            "seed": 108002,
+            "averageDamageDealtByUnitId": {
+              "player": 14.264128794231091,
+              "enemy-3": 18.904913634076806
+            },
+            "averageDamageReceivedByUnitId": {
+              "player": 18.904913634076806,
+              "enemy-3": 14.264128794231091
+            },
+            "ttkMin": 5,
+            "ttkMax": 6,
+            "ttkMean": 5.963,
+            "ttkStdDev": 0.1888562063228696,
+            "ttkHistogram": [
+              {
+                "attacks": 5,
+                "count": 37
+              },
+              {
+                "attacks": 6,
+                "count": 963
+              }
+            ]
+          },
+          "averageHitsToDefeat": 5.963
+        }
+      ]
+    }
+  ]
+}

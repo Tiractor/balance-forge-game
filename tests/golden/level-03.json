@@ -1,0 +1,133 @@
+{
+  "levelId": "level-03",
+  "seed": 103002,
+  "simulations": 1000,
+  "rRange": [
+    0.9,
+    1.1
+  ],
+  "tasks": [
+    {
+      "taskId": "main",
+      "configuration": {
+        "player": {
+          "hp": 100,
+          "attack": 16,
+          "defense": 8,
+          "speed": 10,
+          "armorPenetration": 0
+        },
+        "heavy-dummy": {
+          "hp": 200,
+          "attack": 0,
+          "defense": 50,
+          "speed": 0,
+          "armorPenetration": 0
+        },
+        "medium-dummy": {
+          "hp": 200,
+          "attack": 0,
+          "defense": 35,
+          "speed": 0,
+          "armorPenetration": 0
+        }
+      },
+      "scenarios": [
+        {
+          "scenarioId": "heavy",
+          "kind": "dummy",
+          "result": {
+            "totalSimulations": 1000,
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 0.0,
+            "lossRate": 0.0,
+            "drawRate": 0.0,
+            "averageRounds": 20.133,
+            "averageTtk": 20.133,
+            "averageDamage": 10.146575274425073,
+            "standardDeviation": 0.3761016517544866,
+            "confidenceIntervalLower": 0.0,
+            "confidenceIntervalUpper": 0.003826898586390522,
+            "seed": 103002,
+            "averageDamageDealtByUnitId": {
+              "player": 10.146575274425073,
+              "heavy-dummy": 0.0
+            },
+            "averageDamageReceivedByUnitId": {
+              "player": 0.0,
+              "heavy-dummy": 10.146575274425073
+            },
+            "ttkMin": 19,
+            "ttkMax": 21,
+            "ttkMean": 20.133,
+            "ttkStdDev": 0.3761016517544866,
+            "ttkHistogram": [
+              {
+                "attacks": 19,
+                "count": 13
+              },
+              {
+                "attacks": 20,
+                "count": 841
+              },
+              {
+                "attacks": 21,
+                "count": 146
+              }
+            ]
+          },
+          "averageHitsToDefeat": 20.133
+        },
+        {
+          "scenarioId": "medium",
+          "kind": "dummy",
+          "result": {
+            "totalSimulations": 1000,
+            "wins": 0,
+            "losses": 0,
+            "draws": 0,
+            "winRate": 0.0,
+            "lossRate": 0.0,
+            "drawRate": 0.0,
+            "averageRounds": 18.096,
+            "averageTtk": 18.096,
+            "averageDamage": 11.305923961096376,
+            "standardDeviation": 0.30802415307712117,
+            "confidenceIntervalLower": 0.0,
+            "confidenceIntervalUpper": 0.003826898586390522,
+            "seed": 103002,
+            "averageDamageDealtByUnitId": {
+              "player": 11.305923961096376,
+              "medium-dummy": 0.0
+            },
+            "averageDamageReceivedByUnitId": {
+              "player": 0.0,
+              "medium-dummy": 11.305923961096376
+            },
+            "ttkMin": 17,
+            "ttkMax": 19,
+            "ttkMean": 18.096,
+            "ttkStdDev": 0.30802415307712117,
+            "ttkHistogram": [
+              {
+                "attacks": 17,
+                "count": 4
+              },
+              {
+                "attacks": 18,
+                "count": 896
+              },
+              {
+                "attacks": 19,
+                "count": 100
+              }
+            ]
+          },
+          "averageHitsToDefeat": 18.096
+        }
+      ]
+    }
+  ]
+}

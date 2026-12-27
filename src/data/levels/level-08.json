@@ -1,0 +1,248 @@
+{
+  "levelId": "level-08",
+  "title": "Difficulty Curve",
+  "chapterId": 3,
+  "customer": "Ведущий дизайнер уровней",
+  "description": "Дизайнер подготовил последовательность из трёх столкновений, но сложность распределена неравномерно. Скорректируйте характеристики противников (HP, ATK, DEF), чтобы получить последовательное увеличение сложности: 75–85% → 60–70% → 45–55% побед игрока и среднюю длительность каждого боя 6–8 раундов. Бюджет изменений C_total ≤ 30 блокирует превышение.",
+  "problem": "Кривая сложности трёх столкновений настроена неверно.",
+  "projectContext": "Ведущий дизайнер уровней подготовил три столкновения подряд, но игроки проходят их неравномерно: кривая сложности не убывает. Сравните целевую кривую с фактическими результатами.",
+  "tutorialText": "Каждое столкновение симулируется независимо. Стоимость: C_j = |ΔHP|/5 + |ΔATK| + |ΔDEF|, суммарный бюджет C_total ≤ 30. Для трёх звёзд нужна минимальная суммарная стоимость при выполнении всех требований. На графике показана целевая кривая сложности; после правок фактический результат помечается как устаревший до нового запуска проверки.",
+  "estimatedMinutes": "7–10",
+  "requiresFullVersion": true,
+  "seed": 108001,
+  "simulation": {
+    "previewCount": 200,
+    "evaluationCount": 1000,
+    "rRange": [0.9, 1.1],
+    "evaluationSeed": 108002
+  },
+  "aggregation": "single",
+  "diagnostics": [
+    {
+      "id": "difficulty-report",
+      "kind": "difficulty-report",
+      "title": "Difficulty Report",
+      "description": "Исходные Win Rate и средняя длительность трёх столкновений по сравнению с целевой кривой сложности.",
+      "text": "Отчёт рассчитан на исходных характеристиках противников. Сравните фактическую кривую Win Rate с целевой последовательностью: 75–85% → 60–70% → 45–55%.",
+      "taskId": "main"
+    }
+  ],
+  "tasks": [
+    {
+      "taskId": "main",
+      "title": "Настройка кривой сложности",
+      "units": [
+        {
+          "id": "player",
+          "name": "Тренировочный персонаж",
+          "unitType": "player",
+          "stats": {
+            "hp": 100,
+            "attack": 16,
+            "defense": 8,
+            "speed": 10,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "enemy-1",
+          "name": "Противник 1",
+          "unitType": "enemy",
+          "stats": {
+            "hp": 110,
+            "attack": 20,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "enemy-2",
+          "name": "Противник 2",
+          "unitType": "enemy",
+          "stats": {
+            "hp": 120,
+            "attack": 20,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        },
+        {
+          "id": "enemy-3",
+          "name": "Противник 3",
+          "unitType": "enemy",
+          "stats": {
+            "hp": 110,
+            "attack": 21,
+            "defense": 8,
+            "speed": 8,
+            "armorPenetration": 0
+          },
+          "passiveAbility": "none"
+        }
+      ],
+      "editableParameters": [
+        {
+          "unitId": "enemy-1",
+          "stat": "hp",
+          "min": 80,
+          "max": 140,
+          "step": 5
+        },
+        {
+          "unitId": "enemy-1",
+          "stat": "attack",
+          "min": 14,
+          "max": 22,
+          "step": 1
+        },
+        {
+          "unitId": "enemy-1",
+          "stat": "defense",
+          "min": 4,
+          "max": 16,
+          "step": 1
+        },
+        {
+          "unitId": "enemy-2",
+          "stat": "hp",
+          "min": 80,
+          "max": 140,
+          "step": 5
+        },
+        {
+          "unitId": "enemy-2",
+          "stat": "attack",
+          "min": 14,
+          "max": 22,
+          "step": 1
+        },
+        {
+          "unitId": "enemy-2",
+          "stat": "defense",
+          "min": 4,
+          "max": 16,
+          "step": 1
+        },
+        {
+          "unitId": "enemy-3",
+          "stat": "hp",
+          "min": 80,
+          "max": 140,
+          "step": 5
+        },
+        {
+          "unitId": "enemy-3",
+          "stat": "attack",
+          "min": 14,
+          "max": 22,
+          "step": 1
+        },
+        {
+          "unitId": "enemy-3",
+          "stat": "defense",
+          "min": 4,
+          "max": 16,
+          "step": 1
+        }
+      ],
+      "scenario": {
+        "kind": "duel-sequence",
+        "encounters": [
+          {
+            "id": "encounter-1",
+            "a": "player",
+            "b": "enemy-1"
+          },
+          {
+            "id": "encounter-2",
+            "a": "player",
+            "b": "enemy-2"
+          },
+          {
+            "id": "encounter-3",
+            "a": "player",
+            "b": "enemy-3"
+          }
+        ]
+      },
+      "constraints": [
+        {
+          "type": "costAtMost",
+          "value": 30,
+          "label": "Бюджет изменений C_total ≤ 30 (превышение блокирует отправку)"
+        }
+      ],
+      "starConditions": {
+        "one": [
+          {
+            "type": "atMost",
+            "metric": "maxDr",
+            "value": 0.05,
+            "label": "Все серии: Draw Rate не выше 5%"
+          },
+          {
+            "type": "strictlyDescending",
+            "metrics": ["encounter-1.wr", "encounter-2.wr", "encounter-3.wr"],
+            "label": "Сложность растёт: WR1 > WR2 > WR3",
+            "diagnosticHint": "Порядок сложности нарушен: сравните соседние столкновения и проверьте, какое из них выбивается из кривой."
+          }
+        ],
+        "two": [
+          {
+            "type": "range",
+            "metric": "encounter-1.wr",
+            "min": 0.75,
+            "max": 0.85,
+            "label": "Столкновение 1: Win Rate 75–85%",
+            "diagnosticHint": "Первое столкновение должно быть самым лёгким: проверьте его характеристики противника."
+          },
+          {
+            "type": "range",
+            "metric": "encounter-2.wr",
+            "min": 0.6,
+            "max": 0.7,
+            "label": "Столкновение 2: Win Rate 60–70%"
+          },
+          {
+            "type": "range",
+            "metric": "encounter-3.wr",
+            "min": 0.45,
+            "max": 0.55,
+            "label": "Столкновение 3: Win Rate 45–55%"
+          },
+          {
+            "type": "allInRange",
+            "metrics": [
+              "encounter-1.averageRounds",
+              "encounter-2.averageRounds",
+              "encounter-3.averageRounds"
+            ],
+            "min": 6,
+            "max": 8,
+            "label": "Средняя длительность каждого столкновения 6–8 раундов"
+          },
+          {
+            "type": "costAtMost",
+            "value": 30,
+            "label": "Соблюдение общего бюджета C_total ≤ 30"
+          }
+        ],
+        "three": [
+          {
+            "type": "costWithinReference",
+            "key": "minCost",
+            "label": "Минимальная суммарная стоимость изменений"
+          }
+        ]
+      },
+      "references": {
+        "minCost": 17
+      }
+    }
+  ]
+}
